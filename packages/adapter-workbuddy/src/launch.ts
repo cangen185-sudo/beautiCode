@@ -287,11 +287,17 @@ export async function ensureWorkBuddyCdp(
   const log = opts.log;
 
   const existing = await discoverWorkBuddyCdp({
-    ports: [preferred, ...(envPort && envPort !== preferred ? [envPort] : []), ...DEFAULT_WORKBUDDY_CDP_PORTS],
+    ports: [preferred, ...DEFAULT_WORKBUDDY_CDP_PORTS],
     timeoutMs: 450,
   });
   if (existing) {
     return { ...existing, launched: false, restarted: false };
+  }
+  // A running instance may still be using the previous login environment.
+  // Probe only a valid extra port, and only if normal discovery found nothing.
+  if (envPort && envPort !== preferred && !DEFAULT_WORKBUDDY_CDP_PORTS.includes(envPort)) {
+    const alternate = await probeWorkBuddyCdp(envPort, { timeoutMs: 450 });
+    if (alternate) return { ...alternate, launched: false, restarted: false };
   }
 
   if (!launch) {
