@@ -11,7 +11,7 @@ import crypto from "node:crypto";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { backupPatch, fileUriInsert, hasBridge, packageInsert, removePatch, writePatch } from "./profile-patch.mjs";
+import { backupPatch, checkOverlayForInstall, fileUriInsert, hasBridge, packageInsert, removePatch, writePatch } from "./profile-patch.mjs";
 
 function findPackageRoot(startDir) {
   let dir = startDir;
@@ -53,6 +53,48 @@ function defaultDshHome() {
 
 function defaultPluginHome(dshHome) {
   return path.join(path.resolve(dshHome), "plugins", pluginName);
+}
+
+// The aggregate and its bundled DSH plugin have independent release numbers.
+// Compare numeric components before touching the plugin or any profile.
+function comparePluginVersions(left, right) {
+  const parse = (value) => typeof value === "string" && value.length <= 256 &&
+    /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/.exec(value);
+  const a = parse(left), b = parse(right);
+  if (!a || !b) return null;
+  for (let i = 1; i <= 3; i++) {
+    if (a[i] !== b[i]) return BigInt(a[i]) > BigInt(b[i]) ? 1 : -1;
+  }
+  if (!a[4] || !b[4]) return Number(!a[4]) - Number(!b[4]);
+  const x = a[4].split("."), y = b[4].split(".");
+  for (let i = 0; i < Math.min(x.length, y.length); i++) {
+    if (x[i] === y[i]) continue;
+    const nx = /^\d+$/.test(x[i]), ny = /^\d+$/.test(y[i]);
+    if (nx !== ny) return nx ? -1 : 1;
+    if (nx) return BigInt(x[i]) > BigInt(y[i]) ? 1 : -1;
+    return x[i] > y[i] ? 1 : -1;
+  }
+  return x.length - y.length;
+}
+
+async function assertNoDowngrade(target, incomingPkg) {
+  const installed = JSON.parse(await fsp.readFile(path.join(target, "package.json"), "utf8"));
+  if (comparePluginVersions(installed.version, incomingPkg.version) > 0) {
+    throw new Error("已安装的 DSH 插件 " + installed.version + " 高于包内版本 " +
+      incomingPkg.version + "，已保留现有插件。请更新安装包，或先明确卸载插件再回退。");
+  }
+}
+
+async function checkPluginVersions(opts) {
+  const target = path.resolve(opts.pluginHome);
+  const { owned } = await assertPluginHomeTarget(target);
+  const incoming = JSON.parse(await fsp.readFile(path.join(here, "package.json"), "utf8"));
+  if (owned) await assertNoDowngrade(target, incoming);
+  const legacy = opts.legacyPluginHome;
+  if (legacy && path.resolve(legacy) !== target && await entryExists(legacy)) {
+    await assertPluginHomeTarget(legacy, { forRemoval: true });
+    await assertNoDowngrade(legacy, incoming);
+  }
 }
 
 function isPathRoot(target) {
@@ -395,6 +437,13 @@ async function removeWebPackageDep(webPackage) {
 }
 
 async function install(opts) {
+  const web = path.join(opts.dshHome, "profiles", "web");
+  const overlays = [path.join(opts.dshHome, "cordis.patch.yml")];
+  if (fs.existsSync(path.join(web, "package.json"))) overlays.push(path.join(web, "cordis.patch.yml"));
+  for (const file of overlays) {
+    if (await entryExists(file)) checkOverlayForInstall(await fsp.readFile(file, "utf8"));
+  }
+  await checkPluginVersions(opts);
   const dest = path.resolve(opts.pluginHome);
   const dshHome = path.resolve(opts.dshHome);
   const webProfile = path.join(dshHome, "profiles", "web");
@@ -521,6 +570,7 @@ export async function runCli(argv = process.argv.slice(2)) {
     pluginHome,
     legacyPluginHome: requestedPluginHome ? null : legacyDefaultPluginHome(),
   };
+  if (action === "install") await checkPluginVersions(opts);
   if (action === '--status') {
     const filesPresent = await isManagedPluginDirectory(path.resolve(pluginHome));
     const result = {ok:true,pluginHome:path.resolve(pluginHome),filesPresent,state:filesPresent?'plugin-files-present':'not-installed',wiring:'not-verified',liveVerified:false};
