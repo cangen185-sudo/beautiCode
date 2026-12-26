@@ -71,6 +71,7 @@ function runtimeHelpers(host, bundled) {
       ? ["scripts/quick-launch.mjs", "scripts/guardian-process.mjs", "scripts/wb-startup-media.mjs",
         "scripts/wb-runner-log.mjs", "scripts/wb-theme-name-diagnostic.mjs", "packages/beauticode-desktop/src/windows-host-install.mjs"]
       : ["scripts/quick-launch.mjs", "scripts/portable-runtime.mjs", "scripts/xdg-autostart.mjs"];
+  if (host === "cursor") files.push("packages/beauticode-desktop/src/cursor-bundle.mjs");
   const helpers = files.filter(rel => fs.existsSync(path.join(bundled, rel)));
   for (const dir of directories) {
     const folder = path.join(bundled, dir);

@@ -160,6 +160,7 @@ for (const host of ["codex", "workbuddy", "cursor", "doubao", "doubaowork"]) {
       schema: "beauticode.runtime/v1", host: name, version, entrypoint: required[0],
     }));
     const inspect = () => inspectDoctorFiles(host, { home, env, runtimeRoot, platform: "win32" }).runtime;
+    if (host === "cursor") extra.push("packages/beauticode-desktop/src/cursor-bundle.mjs");
     for (const rel of [...required, ...extra]) {
       write(path.join(bundled, rel), "A");
       write(path.join(current, rel), "A");
