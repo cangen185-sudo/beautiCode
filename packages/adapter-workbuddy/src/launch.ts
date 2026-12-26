@@ -19,6 +19,30 @@ export { isWorkBuddyMainProcess, listWorkBuddyProcesses, parsePsElapsedSeconds, 
 
 const execFileAsync = promisify(execFile);
 
+function validPort(value: unknown): number | undefined {
+  if (typeof value !== "number" && (typeof value !== "string" || !/^\d+$/.test(value))) return;
+  const port = Number(value);
+  return Number.isInteger(port) && port > 0 && port <= 65535 ? port : undefined;
+}
+
+// Quick launch has no explicit port. Use the same saved choice as wb-cdp-runner
+// even when the shortcut inherited an older environment from Explorer.
+function configuredWorkBuddyPort(): number | undefined {
+  const home = os.homedir();
+  const xdg = process.env.XDG_CONFIG_HOME;
+  const root = process.platform === "win32"
+    ? process.env.APPDATA || path.join(home, "AppData", "Roaming")
+    : process.platform === "darwin"
+      ? path.join(home, "Library", "Application Support")
+      : xdg && path.isAbsolute(xdg) ? xdg : path.join(home, ".config");
+  try {
+    const file = path.join(root, "beauticode", "workbuddy-port.json");
+    const port = validPort(JSON.parse(fs.readFileSync(file, "utf8"))?.port);
+    if (port !== undefined) return port;
+  } catch { /* No saved port or an incomplete write. */ }
+  return validPort(process.env[WORKBUDDY_CDP_ENV_KEY]);
+}
+
 export const DEFAULT_WORKBUDDY_REPAIR_WINDOW_MS = 10_000;
 
 export type WorkBuddyStartupProcessDecision =
@@ -254,7 +278,7 @@ async function waitForWorkBuddyCdp(
 export async function ensureWorkBuddyCdp(
   opts: EnsureWorkBuddyCdpOptions = {},
 ): Promise<EnsuredWorkBuddyCdp> {
-  const preferred = opts.preferredPort ?? DEFAULT_WORKBUDDY_CDP_PORT;
+  const preferred = opts.preferredPort ?? configuredWorkBuddyPort() ?? DEFAULT_WORKBUDDY_CDP_PORT;
   const launch = opts.launch !== false;
   const launchIfMissing = opts.launchIfMissing !== false;
   const restartIfBlind = opts.restartIfBlind !== false;
