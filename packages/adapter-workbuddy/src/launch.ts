@@ -27,7 +27,7 @@ function validPort(value: unknown): number | undefined {
 
 // Quick launch has no explicit port. Use the same saved choice as wb-cdp-runner
 // even when the shortcut inherited an older environment from Explorer.
-function configuredWorkBuddyPort(): number | undefined {
+function savedWorkBuddyPort(): number | undefined {
   const home = os.homedir();
   const xdg = process.env.XDG_CONFIG_HOME;
   const root = process.platform === "win32"
@@ -37,10 +37,8 @@ function configuredWorkBuddyPort(): number | undefined {
       : xdg && path.isAbsolute(xdg) ? xdg : path.join(home, ".config");
   try {
     const file = path.join(root, "beauticode", "workbuddy-port.json");
-    const port = validPort(JSON.parse(fs.readFileSync(file, "utf8"))?.port);
-    if (port !== undefined) return port;
-  } catch { /* No saved port or an incomplete write. */ }
-  return validPort(process.env[WORKBUDDY_CDP_ENV_KEY]);
+    return validPort(JSON.parse(fs.readFileSync(file, "utf8"))?.port);
+  } catch { return undefined; }
 }
 
 export const DEFAULT_WORKBUDDY_REPAIR_WINDOW_MS = 10_000;
@@ -278,7 +276,8 @@ async function waitForWorkBuddyCdp(
 export async function ensureWorkBuddyCdp(
   opts: EnsureWorkBuddyCdpOptions = {},
 ): Promise<EnsuredWorkBuddyCdp> {
-  const preferred = opts.preferredPort ?? configuredWorkBuddyPort() ?? DEFAULT_WORKBUDDY_CDP_PORT;
+  const envPort = opts.preferredPort === undefined ? validPort(process.env[WORKBUDDY_CDP_ENV_KEY]) : undefined;
+  const preferred = opts.preferredPort ?? savedWorkBuddyPort() ?? envPort ?? DEFAULT_WORKBUDDY_CDP_PORT;
   const launch = opts.launch !== false;
   const launchIfMissing = opts.launchIfMissing !== false;
   const restartIfBlind = opts.restartIfBlind !== false;
@@ -288,7 +287,7 @@ export async function ensureWorkBuddyCdp(
   const log = opts.log;
 
   const existing = await discoverWorkBuddyCdp({
-    ports: [preferred, ...DEFAULT_WORKBUDDY_CDP_PORTS],
+    ports: [preferred, ...(envPort && envPort !== preferred ? [envPort] : []), ...DEFAULT_WORKBUDDY_CDP_PORTS],
     timeoutMs: 450,
   });
   if (existing) {

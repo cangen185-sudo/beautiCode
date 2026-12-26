@@ -9,7 +9,7 @@ import {
   ensureWorkBuddyCdp,
 } from "../dist/index.js";
 
-async function fixture(t) {
+async function fixture(t, livePort) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), "bc-wb-port-"));
   const env = { APPDATA: root, HOME: root, USERPROFILE: root, XDG_CONFIG_HOME: root, [WORKBUDDY_CDP_ENV_KEY]: "9361" };
   const before = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]));
@@ -27,6 +27,7 @@ async function fixture(t) {
   t.mock.method(globalThis, "fetch", async input => {
     const url = new URL(input);
     seen.add(Number(url.port));
+    if (livePort && Number(url.port) !== livePort) return new Response(null, {status:404});
     const page = { id: "test", type: "page", url: "file:///opt/WorkBuddy/resources/app.asar/renderer/index.html" };
     return Response.json(url.pathname === "/json/list" ? [page] : { Browser: "WorkBuddy" });
   });
@@ -47,6 +48,17 @@ test("WorkBuddy quick launch prefers the saved port outside the fallback list un
   assert.ok(!seen.has(9360));
   await write('{"port":"9362"}');
   assert.equal(await connect(), 9362);
+});
+
+test("a stale record cannot mask a connected WorkBuddy on the environment port", async t => {
+  const { write, connect, seen } = await fixture(t, 9361);
+  await write('{"port":9360}');
+  assert.equal(await connect(), 9361);
+  assert.ok(seen.has(9360));
+  assert.ok(seen.has(9361));
+  seen.clear();
+  await assert.rejects(connect(9399), /CDP/);
+  assert.ok(!seen.has(9360) && !seen.has(9361));
 });
 
 test("WorkBuddy uses a valid environment port when the record is absent or invalid", async t => {
