@@ -55,17 +55,69 @@ function workBuddyBarVersion(root) {
   } catch { return null; }
 }
 
-function compareRuntime(root, bundled, files) {
+// Expand only the package's known source directories. Never enumerate the
+// user's runtime tree or compare logs, ownership receipts and installer files.
+function runtimeHelpers(host, bundled) {
+  const codex = host === "codex";
+  const wb = host === "workbuddy";
+  const directories = codex
+    ? ["vendor/adapter-codex", "vendor/adapter-codex/renderer", "vendor/core"]
+    : ["packages/core/dist", "packages/adapter-" + host + "/dist",
+      ...(wb ? [] : ["packages/adapter-desktop-cdp/dist"])];
+  const files = codex
+    ? ["health.mjs", "lifecycle.mjs", "task-wiring.mjs", "quick-launch.mjs", "portable-runtime.mjs", "xdg-autostart.mjs",
+      "guardian-command.mjs", "guardian-process.mjs", "guardian-lock.mjs", "guardian-handoff.mjs", "windows-upgrade.mjs"]
+    : wb
+      ? ["scripts/quick-launch.mjs", "scripts/guardian-process.mjs", "scripts/wb-startup-media.mjs",
+        "scripts/wb-runner-log.mjs", "scripts/wb-theme-name-diagnostic.mjs", "packages/beauticode-desktop/src/windows-host-install.mjs"]
+      : ["scripts/quick-launch.mjs", "scripts/portable-runtime.mjs", "scripts/xdg-autostart.mjs"];
+  const helpers = files.filter(rel => fs.existsSync(path.join(bundled, rel)));
+  for (const dir of directories) {
+    const folder = path.join(bundled, dir);
+    if (!fs.existsSync(folder)) continue;
+    if (!fs.lstatSync(folder).isDirectory()) return null;
+    for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
+      if (!/\.(?:js|css)$/.test(entry.name)) continue;
+      if (!entry.isFile() || helpers.length >= 512) return null;
+      helpers.push(dir + "/" + entry.name);
+    }
+  }
+  return helpers;
+}
+
+function compareRuntime(root, bundled, files, host) {
   let differs = false;
-  for (const relative of files) {
+  let helpers;
+  try { helpers = runtimeHelpers(host, bundled); } catch { return "unknown"; }
+  if (!helpers) return "unknown";
+  const directories = new Set();
+  for (const dir of [path.dirname(path.dirname(root)), path.dirname(root), root]) {
     try {
+      if (!fs.lstatSync(dir).isDirectory()) return "invalid";
+      directories.add(dir);
+    } catch (error) {
+      return ["ENOENT", "ENOTDIR"].includes(error.code) ? "missing" : "unknown";
+    }
+  }
+  for (const relative of new Set([...files, ...helpers])) {
+    try {
+      let dir = root;
+      for (const component of relative.split("/").slice(0, -1)) {
+        dir = path.join(dir, component);
+        if (directories.has(dir)) continue;
+        if (!fs.lstatSync(dir).isDirectory()) return "invalid";
+        directories.add(dir);
+      }
       const current = path.join(root, relative);
       const stat = fs.lstatSync(current);
       if (!stat.isFile() || !stat.size) return "missing";
       const source = path.join(bundled, relative);
-      if (stat.size !== fs.statSync(source).size ||
+      const expected = fs.lstatSync(source);
+      if (!expected.isFile() || expected.size > 4 * 1024 * 1024) return "unknown";
+      if (stat.size !== expected.size ||
           !fs.readFileSync(current).equals(fs.readFileSync(source))) differs = true;
     } catch (error) {
+      if (error.code === "ENOENT" && !files.includes(relative)) return "different";
       return ["ENOENT", "ENOTDIR"].includes(error.code) ? "missing" : "unknown";
     }
   }
@@ -207,7 +259,7 @@ export function inspectDoctorFiles(host, options) {
   const active = path.join(directory, "versions", pointer.version);
   const bundled = path.join(runtimeRoot, codex || wb ? host : "desktop");
   if (wb) files.push("packages/adapter-workbuddy/dist/background-bar.js");
-  const runtime = compareRuntime(active, bundled, files);
+  const runtime = compareRuntime(active, bundled, files, host);
   // Snapshot IDs contain an installation timestamp and PID. Report only
   // explicit component versions from the selected snapshot, never its ID.
   return { theme, runtime, runtimeVersion: wb ? workBuddyBarVersion(active) : null,
