@@ -16,6 +16,7 @@ test("packed Codex and WorkBuddy runtimes include new recovery modules", async (
     for (const relative of [
       "codex/task-wiring.mjs", "codex/health.mjs",
       "desktop/packages/beauticode-desktop/src/windows-host-install.mjs",
+      "desktop/packages/beauticode-desktop/src/cursor-bundle.mjs",
       "desktop/scripts/desktop-runner-identity.mjs",
       "workbuddy/scripts/wb-startup-media.mjs",
       "workbuddy/scripts/wb-runner-log.mjs",

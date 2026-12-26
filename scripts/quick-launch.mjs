@@ -1,3 +1,4 @@
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -54,6 +55,21 @@ async function launchDesktop(host) {
   }
   const executable = shared.findDesktopExecutable(spec);
   if (!executable) throw new Error('executable-not-found');
+  if (host === 'cursor') {
+    const { inspectCursorBundle } = await load('packages/beauticode-desktop/src/cursor-bundle.mjs');
+    if (inspectCursorBundle(executable)?.blocked) {
+      // Release builds reject the switch before creating the editor window.
+      const child = spawn(executable, [], {
+        cwd: path.dirname(executable), detached: true, stdio: 'ignore',
+      });
+      await new Promise((resolve, reject) => {
+        child.once('error', reject);
+        child.once('spawn', resolve);
+      });
+      child.unref();
+      return 'launched-without-cdp';
+    }
+  }
   const port = await shared.pickAvailableDesktopPort(spec);
   await shared.launchDesktopWithCdp(executable, port);
   const ready = await shared.waitForDesktopCdp(spec, [port], 15_000);

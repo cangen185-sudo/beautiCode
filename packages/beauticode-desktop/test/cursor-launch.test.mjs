@@ -1,0 +1,73 @@
+import assert from "node:assert/strict";
+import childProcess from "node:child_process";
+import { EventEmitter } from "node:events";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { pathToFileURL } from "node:url";
+import { syncBuiltinESMExports } from "node:module";
+
+async function fixture(t) {
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), "bc cursor launch "));
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const write = async (name, text) => {
+    const file = path.join(root, name);
+    await fs.mkdir(path.dirname(file), { recursive: true });
+    await fs.writeFile(file, text);
+    return file;
+  };
+  const exe = await write("Cursor.exe", "test fixture");
+  const metadata = await write("resources/app/package.json", '{"version":"3.36.4"}');
+  await write("resources/app/out/main.js", "Release builds don't allow debugger switches: remote-debugging-port");
+  await write("package.json", '{"type":"module"}');
+  await write("packages/adapter-cursor/dist/index.js", "export const CURSOR_CDP_SPEC = {kind:'cursor'};");
+  await write("packages/adapter-desktop-cdp/dist/index.js", [
+    "export const listDesktopProcesses = () => [];",
+    "export const findDesktopExecutable = () => " + JSON.stringify(exe) + ";",
+    "export const pickAvailableDesktopPort = () => 9341;",
+    "export const launchDesktopWithCdp = () => {};",
+    "export const waitForDesktopCdp = () => true;",
+  ].join("\n"));
+  const quick = await write("scripts/quick-launch.mjs", await fs.readFile(new URL("../../../scripts/quick-launch.mjs", import.meta.url)));
+  const source = new URL("../src/cursor-bundle.mjs", import.meta.url);
+  await write("packages/beauticode-desktop/src/cursor-bundle.mjs", await fs.readFile(source));
+  return { exe, metadata, quick: await import(pathToFileURL(quick)) };
+}
+
+test("a blocked Cursor shortcut starts the editor once without a debugging switch or a connected claim", async t => {
+  if (!["win32", "linux"].includes(process.platform)) return t.skip("desktop shortcut platforms");
+  const calls = [];
+  const mock = t.mock.method(childProcess, "spawn", (exe, args, options) => {
+    calls.push({ exe, args, options });
+    const child = Object.assign(new EventEmitter(), { unref() {} });
+    queueMicrotask(() => child.emit("spawn"));
+    return child;
+  });
+  syncBuiltinESMExports();
+  t.after(() => { mock.mock.restore(); syncBuiltinESMExports(); });
+  const { exe, metadata, quick } = await fixture(t);
+  assert.equal(await quick.runQuickLaunch("cursor"), "launched-without-cdp");
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].exe, exe);
+  assert.deepEqual(calls[0].args, []);
+  assert.ok(!calls[0].options.shell);
+  mock.mock.mockImplementationOnce(() => {
+    const failed = new EventEmitter();
+    queueMicrotask(() => failed.emit("error", new Error("test-spawn-failure")));
+    return failed;
+  });
+  await assert.rejects(quick.runQuickLaunch("cursor"), /test-spawn-failure/);
+  await fs.writeFile(metadata, '{"version":"3.36.4-rc.1"}');
+  assert.equal(await quick.runQuickLaunch("cursor"), "connected");
+  assert.equal(calls.length, 1);
+});
+
+test("the guardian must not terminate a regular Cursor launched from a restricted installation", async t => {
+  const { exe, metadata } = await fixture(t);
+  const { canMonitorCursorStartup } = await import("../src/cursor-bundle.mjs");
+  assert.equal(canMonitorCursorStartup([exe]), false);
+  assert.equal(canMonitorCursorStartup([path.join(os.tmpdir(), "missing-install", "Cursor.exe"), exe]), false);
+  await fs.writeFile(metadata, '{"version":"2.5.1"}');
+  assert.equal(canMonitorCursorStartup([exe]), true);
+});
