@@ -1,0 +1,301 @@
+{
+  "utc": "2026-12-31T14:04:24.267164+00:00",
+  "diagnostics": {
+    "main": {
+      "before": "5f0bea8cfa08a37cd3251eb5294e07bb81d8515a",
+      "errors": [
+        "scripts/wb-cdp-runner.mjs(177,115): error TS2339: Property 'message' does not exist on type 'Event'.",
+        "scripts/wb-cdp-runner.mjs(341,70): error TS2345: Argument of type 'string' is not assignable to parameter of type '\".jpg\" | \".jpeg\" | \".png\" | \".webp\" | \".avif\" | \".mp4\" | \".mov\"'.",
+        "scripts/wb-cdp-runner.mjs(566,15): error TS2339: Property 'code' does not exist on type 'Error'."
+      ]
+    },
+    "185": {
+      "before": "6a2783e4105db43c1269cce3d12239107e47a183",
+      "errors": [
+        "scripts/wb-cdp-runner.mjs(177,115): error TS2339: Property 'message' does not exist on type 'Event'.",
+        "scripts/wb-cdp-runner.mjs(367,52): error TS2322: Type '{ q?: string; type?: string; }' is not assignable to type '{ q?: string; type?: \"image\" | \"video\"; }'.",
+        "scripts/wb-cdp-runner.mjs(372,72): error TS2353: Object literal may only specify known properties, and 'signal' does not exist in type '{ connection?: any; applyFn?: any; }'.",
+        "scripts/wb-cdp-runner.mjs(468,99): error TS2339: Property 'signal' does not exist on type '{ connection?: any; applyFn?: any; }'.",
+        "scripts/wb-cdp-runner.mjs(564,70): error TS2345: Argument of type 'string' is not assignable to parameter of type '\".jpg\" | \".jpeg\" | \".png\" | \".webp\" | \".avif\" | \".mp4\" | \".mov\"'.",
+        "scripts/wb-cdp-runner.mjs(724,41): error TS2353: Object literal may only specify known properties, and 'signal' does not exist in type '{ connection?: any; applyFn?: any; }'.",
+        "scripts/wb-cdp-runner.mjs(746,15): error TS2339: Property 'code' does not exist on type 'Error'."
+      ],
+      "after": "e5c06020dd7fec8ab8bbe8ac5d78b64ab9b11249",
+      "checkJsErrors": 0,
+      "node24": {
+        "pass": 148,
+        "fail": 0,
+        "skipped": 6,
+        "cancelled": 0
+      },
+      "node22": {
+        "pass": 148,
+        "fail": 0,
+        "skipped": 6,
+        "cancelled": 0
+      }
+    },
+    "196": {
+      "before": "a05da82bd068e825be2b888833966f983e9922e0",
+      "errors": [
+        "scripts/wb-connection.mjs(52,115): error TS2339: Property 'message' does not exist on type 'Event'.",
+        "scripts/wb-gallery.mjs(261,15): error TS2339: Property 'code' does not exist on type 'Error'."
+      ],
+      "after": "147a842abecd20a5c7dd553957452b4e3b23cebc",
+      "checkJsErrors": 0,
+      "node24": {
+        "pass": 142,
+        "fail": 0,
+        "skipped": 6,
+        "cancelled": 0
+      },
+      "node22": {
+        "pass": 142,
+        "fail": 0,
+        "skipped": 6,
+        "cancelled": 0
+      }
+    },
+    "all": {
+      "before": "da909665a6a37bda2a7b5c3bc3694bcb793b81b2",
+      "errors": [
+        "scripts/wb-cdp-runner.mjs(240,52): error TS2322: Type '{ q?: string; type?: string; }' is not assignable to type '{ q?: string; type?: \"image\" | \"video\"; }'.",
+        "scripts/wb-cdp-runner.mjs(245,72): error TS2353: Object literal may only specify known properties, and 'signal' does not exist in type '{ connection?: any; applyFn?: any; }'.",
+        "scripts/wb-connection.mjs(52,115): error TS2339: Property 'message' does not exist on type 'Event'.",
+        "scripts/wb-gallery.mjs(16,99): error TS2339: Property 'signal' does not exist on type '{ connection?: any; applyFn?: any; }'.",
+        "scripts/wb-gallery.mjs(272,41): error TS2353: Object literal may only specify known properties, and 'signal' does not exist in type '{ connection?: any; applyFn?: any; }'.",
+        "scripts/wb-gallery.mjs(294,15): error TS2339: Property 'code' does not exist on type 'Error'."
+      ],
+      "after": "62339eefec4d41a030af129c15b4b9db131013c5",
+      "checkJsErrors": 0,
+      "node24": {
+        "pass": 165,
+        "fail": 0,
+        "skipped": 6,
+        "cancelled": 0
+      },
+      "node22": {
+        "pass": 165,
+        "fail": 0,
+        "skipped": 6,
+        "cancelled": 0
+      }
+    }
+  },
+  "checks": {
+    "185": {
+      "number": 185,
+      "state": "OPEN",
+      "headRefOid": "e5c06020dd7fec8ab8bbe8ac5d78b64ab9b11249",
+      "baseRefName": "main",
+      "headRepository": {
+        "nameWithOwner": "cangen185-sudo/beautiCode"
+      },
+      "isDraft": false,
+      "reviewDecision": "CHANGES_REQUESTED",
+      "mergeable": "MERGEABLE",
+      "merged": false,
+      "autoMergeRequest": null,
+      "jobs": [
+        {
+          "name": "browser",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52977190502/job/164029695976"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52977190502/job/164029628585"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52977190502/job/164029627859"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52977190502/job/164029625307"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52977190502/job/164029627517"
+        }
+      ]
+    },
+    "196": {
+      "number": 196,
+      "state": "OPEN",
+      "headRefOid": "147a842abecd20a5c7dd553957452b4e3b23cebc",
+      "baseRefName": "main",
+      "headRepository": {
+        "nameWithOwner": "cangen185-sudo/beautiCode"
+      },
+      "isDraft": true,
+      "reviewDecision": null,
+      "mergeable": "MERGEABLE",
+      "merged": false,
+      "autoMergeRequest": null,
+      "jobs": [
+        {
+          "name": "browser",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52977190945/job/164027254284"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52977190945/job/164027254904"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52977190945/job/164027254544"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52977190945/job/164027254661"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52977190945/job/164027254712"
+        }
+      ]
+    },
+    "fork-185": {
+      "headRefOid": "e5c06020dd7fec8ab8bbe8ac5d78b64ab9b11249",
+      "run": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184357",
+      "jobs": [
+        {
+          "name": "browser",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184357/job/164027230923"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184357/job/164027231264"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184357/job/164027231268"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184357/job/164027231291"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184357/job/164027231401"
+        }
+      ]
+    },
+    "fork-196": {
+      "headRefOid": "147a842abecd20a5c7dd553957452b4e3b23cebc",
+      "run": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184489",
+      "jobs": [
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184489/job/164027231205"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184489/job/164027231513"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184489/job/164027231535"
+        },
+        {
+          "name": "browser",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184489/job/164027231548"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184489/job/164027231699"
+        }
+      ]
+    },
+    "fork-all": {
+      "headRefOid": "62339eefec4d41a030af129c15b4b9db131013c5",
+      "run": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184292",
+      "jobs": [
+        {
+          "name": "validate (windows-latest, 22)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184292/job/164027231256"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184292/job/164027231510"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184292/job/164027231582"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184292/job/164027231646"
+        },
+        {
+          "name": "browser",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/52977184292/job/164027231654"
+        }
+      ]
+    }
+  },
+  "success": {
+    "185": 5,
+    "196": 5,
+    "fork-185": 5,
+    "fork-196": 5,
+    "fork-all": 5
+  },
+  "previousFailure": {
+    "pr": 185,
+    "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52977190502/job/164027253615",
+    "failedStage": "npm test",
+    "passedStage": "npm run typecheck",
+    "repeatedLocalBrowserTests": 6
+  }
+}
