@@ -136,24 +136,88 @@ function startHidden(node, script) {
 }
 
 function psQuote(value) {
-  return `'${String(value).replaceAll("'", "''")}'`;
+  // Windows PowerShell treats typographic single quotes as string delimiters too.
+  return `'${String(value).replace(/['\u2018-\u201b]/g, "$&$&")}'`;
 }
 
-function startIndependentWindows(starter) {
-  const commandLine =
-    `powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File ${JSON.stringify(starter)}`;
-  const script = [
+export function buildGuardianLaunchScript(starter) {
+  if (!path.win32.isAbsolute(starter) || /["\x00-\x1f]/.test(starter)) {
+    throw new Error("Invalid Codex guardian starter path");
+  }
+  const args = `-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File "${starter}"`;
+  return [
     "$ErrorActionPreference = 'Stop'",
-    `$result = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = ${psQuote(commandLine)} }`,
+    "$exe = Join-Path $PSHOME 'powershell.exe'",
+    `$arguments = ${psQuote(args)}`,
+    // The unsigned SWC_DESKTOP value selects the interactive desktop shell.
+    // Passing an ordinary integer selects an open folder by index.
+    "$desktop = $null",
+    "try { $desktop = (New-Object -ComObject Shell.Application).Windows().Item([uint32]8).Document.Application } catch {}",
+    "if ($null -ne $desktop) {",
+    "  $desktop.ShellExecute($exe, $arguments, $PSHOME, 'open', 0)",
+    "  return",
+    "}",
+    // Only fall back before dispatch. An ambiguous ShellExecute failure must
+    // not start a second process which could race the first for both locks.
+    "$command = [char]34 + $exe + [char]34 + ' ' + $arguments",
+    "$result = Invoke-CimMethod -ClassName Win32_Process -MethodName Create -Arguments @{ CommandLine = $command }",
     "if ($null -eq $result) { throw 'Win32_Process.Create returned no result' }",
     "if ($null -eq $result.ReturnValue) { throw 'Win32_Process.Create returned no status' }",
     "[Console]::Out.WriteLine('guardian-create:' + [string][int]$result.ReturnValue)",
     "if ([int]$result.ReturnValue -ne 0) { exit [int]$result.ReturnValue }",
-  ].join("; ");
-  execFileSync(
+    "if ([int]$result.ProcessId -le 0) { throw 'No guardian process ID' }",
+  ].join("\n");
+}
+
+// ShellExecute acknowledges dispatch, not a working guardian. Never remove a
+// lock on this read-only path: it may have changed while Windows was starting.
+export async function waitForWindowsGuardian(runtime, options = {}) {
+  const { commandLine = (await import("./lifecycle.mjs")).processCommandLine,
+    pause = ms => new Promise(resolve => setTimeout(resolve, ms)), attempts = 24 } = options;
+  const file = path.join(runtime.hostRoot, "..", "hosts", "codex", "guardian.lock");
+  const expected = path.join(runtime.activeRoot, "codex-watchdog.mjs").toLowerCase();
+  const env = options.env ?? process.env;
+  const configured = [env.BEAUTICODE_NODE_PATH, env.BEAUTICODE_STABLE_NODE_PATH]
+    .filter(file => typeof file === "string" && path.win32.isAbsolute(file))
+    .map(file => path.win32.normalize(file).toLowerCase());
+  const read = async () => {
+    try {
+      const stat = await fsp.lstat(file);
+      if (!stat.isFile() || stat.size > 16_384) return null;
+      const { pid, nonce } = JSON.parse(await fsp.readFile(file, "utf8"));
+      if (!Number.isSafeInteger(pid) || pid < 1 || typeof nonce !== "string" || !/^[a-f0-9-]{16,80}$/i.test(nonce)) return null;
+      process.kill(pid, 0);
+      return { pid, nonce };
+    } catch { return null; }
+  };
+  const deadline = performance.now() + 12_000;
+  let previous;
+  for (let i = 0; i < attempts && performance.now() < deadline; i++) {
+    if (i) await pause(400);
+    const owner = await read();
+    if (owner && owner.pid === previous?.pid && owner.nonce === previous.nonce) {
+      const cmd = commandLine(owner.pid).trim();
+      const match = /^(?:"([^"]+)"|(\S+))\s+(?:"([^"]+)"|(\S+))$/.exec(cmd);
+      const executable = match?.[1] ?? match?.[2] ?? "";
+      // The portable runtime can use a suffixed private copy when the normal path is busy.
+      const node = /^node(?:-v\d+\.\d+\.\d+(?:-[a-f0-9]{8})?)?(?:\.exe)?$/i.test(path.win32.basename(executable)) ||
+        configured.includes(path.win32.normalize(executable).toLowerCase());
+      if (node && (match?.[3] ?? match?.[4])?.toLowerCase() === expected) {
+        const current = await read();
+        if (current?.pid === owner.pid && current.nonce === owner.nonce) return owner.pid;
+      }
+    }
+    previous = owner;
+  }
+  throw new Error("Codex guardian 启动未确认，请检查后台进程及守护日志。");
+}
+
+export function startIndependentWindows(starter, run = execFileSync) {
+  const script = buildGuardianLaunchScript(starter);
+  run(
     "powershell.exe",
-    ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", script],
-    { stdio: "pipe", windowsHide: true },
+    ["-NoProfile", "-NonInteractive", "-EncodedCommand", Buffer.from(script, "utf16le").toString("base64")],
+    { stdio: "pipe", windowsHide: true, timeout: 12_000 },
   );
 }
 
@@ -356,6 +420,7 @@ export async function runCli(argv = process.argv.slice(2)) {
     const node = await portable.resolveNodeExecutable({ stableRoot: runtime.hostRoot });
     startHidden(node.path, watch);
   }
+  if (process.platform === "win32") await waitForWindowsGuardian(runtime);
   console.log("已安装 Codex 后台注入。");
   console.log("打开 Codex Desktop 后，侧栏「探索」下方会出现「背景」。");
   console.log(`常驻目录：${home}`);
