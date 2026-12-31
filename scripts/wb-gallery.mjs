@@ -13,6 +13,82 @@ let galleryApplyFn = null;
 const skinRegistry = new Map();
 const enqueueGalleryApply = core.createSerialTaskQueue();
 
+function installOnlineSkinWorkBuddy(skinId, { connection = galleryConn, applyFn = galleryApplyFn, signal } = {}) {
+  const isCurrent = () => Boolean(
+    connection &&
+    applyFn &&
+    connection === galleryConn &&
+    applyFn === galleryApplyFn &&
+    (!connection.ws || connection.ws.readyState === WebSocket.OPEN),
+  );
+  return enqueueGalleryApply(async () => {
+    if (!isCurrent()) {
+      return { ok: false, error: '守护未连接 WorkBuddy，请稍后重试。' };
+    }
+    let canConfirmFromDisk = false;
+    const res = await core.installApprovedSkinToStateHost({
+      versionedTarget: true,
+      skinId,
+      dataDir: DATA_DIR,
+      hostLabel: 'WorkBuddy',
+      cachedSkin: skinRegistry.get(skinId) || null,
+      signal,
+      stallTimeoutMs: 60_000,
+      applyTimeoutMs: 30_000,
+      isCurrent,
+      apply: async ({ file, name, provenance, requestId, signal: applySignal }) => {
+        // A pre-existing selection of this same path cannot prove a new commit.
+        try {
+          const previous = fs.existsSync(STATE_FILE) ? readPersistState(STATE_FILE)?.wallpaper : null;
+          canConfirmFromDisk = previous == null || (typeof previous === 'string' &&
+            path.resolve(previous).toLowerCase() !== path.resolve(file).toLowerCase());
+        } catch {}
+        await applyFn({ file, name, provenance, requestId, signal: applySignal });
+      },
+      verifyApplied: async ({ file, requestId }) => {
+        if (isCurrent()) {
+          try {
+            const state = await evaluate(
+              connection,
+              `window.__bcCancelBackgroundApply ? window.__bcCancelBackgroundApply(${JSON.stringify(requestId)}) : null`,
+              3000,
+            );
+            if (state?.status === 'committed') return 'committed';
+            if (state?.status === 'cancelled-not-committed' || state?.status === 'failed-not-committed') {
+              return 'not-committed';
+            }
+          } catch {}
+        }
+        if (!canConfirmFromDisk) return 'unknown';
+        try {
+          const disk = readPersistState(STATE_FILE);
+          if (
+            disk &&
+            typeof disk.wallpaper === 'string' &&
+            path.resolve(disk.wallpaper).toLowerCase() === path.resolve(file).toLowerCase()
+          ) {
+            return 'committed';
+          }
+        } catch {}
+        return 'unknown';
+      },
+      onApplied: async ({ file, skin }) => {
+        const renderer = await evaluate(connection, `(() => {
+          const raw = window.__bcPersistGet && window.__bcPersistGet();
+          if (!raw) return null;
+          const state = JSON.parse(raw);
+          return state.themes?.find(t => t.id === state.activeThemeId)?.name ?? null;
+        })()`, 2500).catch(() => null);
+        if (!isCurrent()) throw new Error('窗口连接已失效，请重试。');
+        diagnostics.pending = { catalog: skin.name, renderer, file, at: Date.now() };
+        log.info('skin-center-applied');
+      },
+    });
+    skinRegistry.set(res.skin.id, res.skin);
+    return { ok: true, message: res.message };
+  });
+}
+
 function mediaIdentity(info) {
   return `${info.dev}:${info.ino}:${info.size}:${info.mtimeMs}:${info.ctimeMs}`;
 }
@@ -184,64 +260,21 @@ function startGalleryServer(applyFn) {
         if (n > 4096) { req.destroy(); return; }
         chunks.push(c);
       });
-      req.on('end', () => core.guardHttpHandler(() => enqueueGalleryApply(async () => {
+      req.on('end', () => core.guardHttpHandler(async () => {
         let body = {};
         try { body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch { body = {}; }
         if (requestToken(req, u, body) !== GALLERY_TOKEN) { deny(res, 403, 'bad token'); return; }
         const id = String(body.id || '');
         if (!core.isSafeSkinId(id)) { deny(res, 400, 'bad id'); return; }
-        const skin = skinRegistry.get(id) || await core.getApprovedSkin(id).catch((error) => { deny(res, 502, error.message); return null; });
-        if (!skin) return;
         if (!current()) { deny(res, 503, '守护未连接 WorkBuddy'); return; }
-        let download;
         try {
-          download = await core.downloadApprovedAsset(skin, skin.type, { directory: path.join(DATA_DIR, 'tmp', 'gallery'), signal: core.responseAbortSignal(res) });
-        } catch (error) {
-          deny(res, 502, error instanceof Error ? error.message : '皮肤资源下载失败');
-          return;
-        }
-        if (!current() || res.destroyed) {
-          fs.rmSync(download.tempDir, { recursive: true, force: true });
-          deny(res, 409, '窗口连接已失效，请重试。');
-          return;
-        }
-        const persistentDir = path.join(DATA_DIR, 'themes');
-        fs.mkdirSync(persistentDir, { recursive: true });
-        const persistent = path.join(persistentDir, `${skin.sourceSkinId}${path.extname(download.filePath)}`);
-        const backup = `${persistent}.previous-${process.pid}-${Date.now()}`;
-        let hadPrevious = false;
-        let committed = false;
-        try {
-          if (fs.existsSync(persistent)) { fs.renameSync(persistent, backup); hadPrevious = true; }
-          fs.renameSync(download.filePath, persistent);
-          await apply({
-            file: persistent,
-            name: skin.name,
-            provenance: { source: skin.source, sourceSkinId: skin.sourceSkinId, sourceVersion: skin.sourceVersion },
+          const result = await installOnlineSkinWorkBuddy(id, {
+            connection, applyFn: apply, signal: core.responseAbortSignal(res),
           });
-          if (!current()) throw new Error('窗口连接已失效，请重试。');
-          // The catalog value is held only in memory until the next state write.
-          // Never log a theme name or a stable unkeyed hash.
-          const renderer = await evaluate(connection, `(() => {
-            const raw = window.__bcPersistGet && window.__bcPersistGet();
-            if (!raw) return null;
-            const state = JSON.parse(raw);
-            return state.themes?.find(t => t.id === state.activeThemeId)?.name ?? null;
-          })()`).catch(() => null);
-          if (!current()) throw new Error('窗口连接已失效，请重试。');
-          diagnostics.pending = { catalog: skin.name, renderer, file: persistent, at: Date.now() };
-          committed = true;
-          log.info('skin-center-applied');
-          res.end(JSON.stringify({ ok: true, name: skin.name }));
-        } catch (error) {
-          try { fs.rmSync(persistent, { force: true }); } catch {}
-          if (hadPrevious) { try { fs.renameSync(backup, persistent); } catch {} }
-          deny(res, 500, error.message);
-        } finally {
-          fs.rmSync(download.tempDir, { recursive: true, force: true });
-          if (committed || !hadPrevious) fs.rmSync(backup, { force: true });
-        }
-      }))(req, res));
+          if (!result.ok) { deny(res, 409, result.error); return; }
+          res.end(JSON.stringify({ ...result, name: skinRegistry.get(id)?.name }));
+        } catch (error) { deny(res, 500, core.sanitizeControlCenterError(error)); }
+      })(req, res));
       return;
     }
     deny(res, 404, 'not found');
@@ -273,7 +306,7 @@ function startGalleryServer(applyFn) {
 }
 
   return {
-    startGalleryServer, validateLocalMedia, assertStableMedia,
+    startGalleryServer, validateLocalMedia, assertStableMedia, skinRegistry, installOnlineSkinWorkBuddy,
     get port() { return galleryPort; },
     attach(c) { galleryConn = c; },
     detach(c) { if (galleryConn === c) galleryConn = null; },

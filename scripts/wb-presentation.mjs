@@ -15,7 +15,7 @@ el.textContent=css;return 'style:'+id;})()`;
 
 export function createWorkBuddyPresentation({
   A, core, log, safeErrorCode, themeNameKey, diagnostics, gallery,
-  GALLERY_PORT_BASE, GALLERY_TOKEN, CENTER_URL, STATE_FILE, DEFAULT_WALLPAPER,
+  GALLERY_PORT_BASE, GALLERY_TOKEN, CENTER_URL, STATE_FILE, DEFAULT_WALLPAPER, DATA_DIR,
 }) {
   const {
     BACKGROUND_BAR_INJECTION, BACKGROUND_BAR_CLEANUP, BACKGROUND_BAR_STYLE_ID,
@@ -54,6 +54,7 @@ async function injectBackgroundUi(c) {
     .replace(/__BC_GALLERY_PORT__/g, String(gallery.port || GALLERY_PORT_BASE))
     .replace(/__BC_GALLERY_TOKEN__/g, JSON.stringify(GALLERY_TOKEN))
     .replace(/__BC_CENTER_URL__/g, JSON.stringify(CENTER_URL || '')));
+  await evaluate(c, core.buildControlCenterModalScript({ host: 'workbuddy', transport: 'binding' })).catch(() => {});
   log.info('UI ✓（' + JSON.stringify(ui) + '）');
   return ui;
 }
@@ -142,6 +143,12 @@ async function applyAll(c, options = {}) {
     await evaluate(c, 'window.__bcStateReadOnly?.()');
     return { theme, tokens: (scan.rows || []).length, ui };
   }
+  await core.reconcilePendingOnlineInstalls({
+    dataDir: DATA_DIR,
+    activeWallpaper: diskBeforeRestore?.wallpaper ?? null,
+    knownThemePaths: Array.isArray(diskBeforeRestore?.themes) ? diskBeforeRestore.themes.map((t) => t?.path).filter(Boolean) : [],
+    stateReadable: true,
+  }).catch(() => {});
   let liveBeforeRestore = null;
   try {
     const raw = await evaluate(c, 'window.__bcPersistGet ? window.__bcPersistGet() : null');
@@ -390,5 +397,6 @@ function startWatcher(c, state) {
   };
   return setInterval(tick, 1500);
 }
+
   return { startWatcher, injectBackgroundUi, updateGalleryConfig, applyAll, cleanupAll };
 }

@@ -5,7 +5,7 @@ import { IMAGE_EXTENSIONS, VIDEO_EXTENSIONS } from "@beauticode/core";
 import type { DesktopCdpHostKind, DesktopCdpHostSpec } from "./types.js";
 
 export const DESKTOP_BACKGROUND_SCHEMA = "beauticode.desktop-background.v1";
-export const DESKTOP_BACKGROUND_VERSION = "v1.25";
+export const DESKTOP_BACKGROUND_VERSION = "v1.31";
 
 /**
  * Host-parameterized renderer payload. Media bytes never cross Runtime.evaluate:
@@ -245,6 +245,11 @@ pop.addEventListener('click',function(e){
       renderThemes();savedDialog.hidden=false;closePop();break;
     case 'skin':
       window.__bcDesktopSkinCenterRequest=Date.now();closePop();break;
+    case 'control-center':
+      closePop();
+      if(window.BeauticodeControlCenter){window.BeauticodeControlCenter.open({tab:'library'})}
+      else{window.__bcDesktopControlCenterRequest=Date.now();say('控制中心组件加载中…')}
+      break;
     case 'library':
       if(requestLibrary){libraryTrigger=a;requestLibrary(0,true)}break;
     case 'dim-reset':
@@ -283,7 +288,72 @@ if(settingsMode){
     }
     return null;
   }
+  var quickBtn=document.createElement('button');
+  quickBtn.id=BC+'-quick-entry';
+  quickBtn.type='button';
+  quickBtn.setAttribute('data-bc-desktop',CFG.kind);
+  quickBtn.setAttribute('data-bc-ui','true');
+  quickBtn.setAttribute('aria-label','自定义背景与控制中心');
+  quickBtn.title='打开 beautiCode 控制中心（主题库 · 诊断修复）';
+  quickBtn.addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();
+    if(window.BeauticodeControlCenter){window.BeauticodeControlCenter.open({tab:'library'});return}
+    window.__bcDesktopControlCenterRequest=Date.now();
+  },{signal:aborter.signal});
+  function isVisibleAnchor(el){
+    if(!el||el.isConnected===false)return false;
+    for(var cur=el;cur&&cur.nodeType===1;cur=cur.parentElement){
+      if(cur.hidden)return false;
+      if(cur.getAttribute&&cur.getAttribute('aria-hidden')==='true')return false;
+      if(cur.style&&(cur.style.display==='none'||cur.style.visibility==='hidden'||cur.style.visibility==='collapse'))return false;
+      if(typeof getComputedStyle==='function'){
+        try{
+          var cs=getComputedStyle(cur);
+          if(cs&&(cs.display==='none'||cs.visibility==='hidden'||cs.visibility==='collapse'||parseFloat(cs.opacity)===0))return false;
+        }catch(e){}
+      }
+    }
+    var hasLayout=Boolean(document.documentElement&&(document.documentElement.clientWidth>0||document.documentElement.clientHeight>0));
+    if(hasLayout&&typeof el.getBoundingClientRect==='function'){
+      var r=el.getBoundingClientRect();
+      if(r.width<=0||r.height<=0)return false;
+    }
+    return true;
+  }
+  function findVisibleAnchor(selector){
+    var nodes=document.querySelectorAll(selector);
+    for(var i=0;i<nodes.length;i++){
+      if(isVisibleAnchor(nodes[i]))return nodes[i];
+    }
+    return null;
+  }
+  function placeSidebarQuickEntry(){
+    var skillsList=findVisibleAnchor('[data-testid="sidebar-skills"]');
+    if(skillsList){
+      if(quickBtn.className!=='bc-dw-sidebar-btn'){
+        quickBtn.className='bc-dw-sidebar-btn';
+        quickBtn.replaceChildren(icon(),node('span',null,'自定义背景'));
+      }
+      if(quickBtn.parentElement!==skillsList||skillsList.lastElementChild!==quickBtn){
+        skillsList.appendChild(quickBtn);
+      }
+      return;
+    }
+    var footerSetting=findVisibleAnchor('[data-testid="sidebar_footer_setting_entry"]');
+    if(footerSetting&&footerSetting.parentElement){
+      if(quickBtn.className!=='bc-dw-footer-btn'){
+        quickBtn.className='bc-dw-footer-btn';
+        quickBtn.replaceChildren(icon());
+      }
+      if(quickBtn.parentElement!==footerSetting.parentElement||quickBtn.nextElementSibling!==footerSetting){
+        footerSetting.parentElement.insertBefore(quickBtn,footerSetting);
+      }
+      return;
+    }
+    if(quickBtn.parentElement)quickBtn.remove();
+  }
   function placeSettings(){
+    placeSidebarQuickEntry();
     var host=appearanceHost();
     var parent=host||root;
     if(pop.parentElement!==parent)parent.append(pop);
@@ -291,7 +361,7 @@ if(settingsMode){
     if(!host&&!libraryDialog.hidden)closeLibrary();
   }
   var settingsObserver=new MutationObserver(function(records){
-    if(records.every(function(record){return pop.contains(record.target)||libraryDialog.contains(record.target)}))return;
+    if(records.every(function(record){return pop.contains(record.target)||libraryDialog.contains(record.target)||quickBtn.contains(record.target)}))return;
     placeSettings();
   });
   placeSettings();
@@ -340,12 +410,61 @@ window.__bcDesktopRestoreState=function(raw){
   }catch(e){window.__bcDesktopStateReadOnly();return false}
 };
 window.__bcDesktopApplyGallery=function(path,name,provenance){window.__bcDesktopApplyRequest={requestId:'gallery-'+Date.now(),mode:'gallery',path:String(path),name:String(name||'Skin'),provenance:provenance||null,themeId:null,save:true};return true};
+window.__bcDesktopControlEditTheme=function(id,patch){
+  var idx=PERSIST.themes.findIndex(function(t){return t.id===id});
+  if(idx<0)return {ok:false,error:'未找到主题。'};
+  var next=Object.assign({},PERSIST.themes[idx]);
+  if(patch&&typeof patch.name==='string')next.name=patch.name;
+  if(patch&&typeof patch.favorite==='boolean')next.favorite=patch.favorite;
+  if(patch&&Array.isArray(patch.tags))next.tags=patch.tags;
+  var rows=PERSIST.themes.slice();rows[idx]=next;
+  if(new TextEncoder().encode(JSON.stringify(Object.assign({},PERSIST,{themes:rows}))).length>256*1024)
+    return {ok:false,error:'配置容量不足，主题信息未保存。'};
+  PERSIST.themes=rows;syncThemes();persist();
+  return {ok:true,message:'已更新主题信息。'};
+};
+window.__bcDesktopControlDeleteTheme=function(id){
+  var before=PERSIST.themes.length;
+  PERSIST.themes=PERSIST.themes.filter(function(t){return t.id!==id});
+  if(PERSIST.themes.length===before)return {ok:false,error:'未找到主题。'};
+  if(PERSIST.activeThemeId===id)PERSIST.activeThemeId=null;
+  syncThemes();persist();
+  return {ok:true,message:'已删除主题。'};
+};
+function planRelink(id,nextPath){
+  var idx=PERSIST.themes.findIndex(function(t){return t.id===id});
+  if(idx<0)return {ok:false,error:'未找到主题。'};
+  var prev=PERSIST.themes[idx].path;
+  if(mediaKind({name:nextPath})!==PERSIST.themes[idx].type)return {ok:false,error:'媒体类型与原主题不一致。'};
+  var rows=PERSIST.themes.slice();
+  rows[idx]=Object.assign({},rows[idx],{path:String(nextPath)});
+  var next=Object.assign({},PERSIST,{themes:rows});
+  var active=!PERSIST.cleared&&(PERSIST.activeThemeId?PERSIST.activeThemeId===id:PERSIST.wallpaper===prev);
+  if(active)next.wallpaper=String(nextPath);
+  if(new TextEncoder().encode(JSON.stringify(next)).length>256*1024)return {ok:false,error:'配置容量不足，未重新关联。'};
+  return {ok:true,active:active,next:next,previous:prev,kind:rows[idx].type};
+}
+window.__bcDesktopControlRelinkTheme=function(id,nextPath){
+  var plan=planRelink(id,nextPath);
+  if(!plan.ok)return plan;
+  // An active replacement must go through the runner's trusted file input.
+  if(plan.active)return {ok:true,apply:true,previous:plan.previous};
+  Object.assign(PERSIST,plan.next);
+  syncThemes();persist();
+  return {ok:true,message:'已重新关联壁纸文件。'};
+};
+window.__bcDesktopControlClear=function(){
+  clearMedia();closeName();window.__bcDesktopApplyRequest=null;window.__bcDesktopPendingFile=null;
+  PERSIST.wallpaper=null;PERSIST.cleared=true;PERSIST.activeThemeId=null;persist();
+  return {ok:true,message:'已清除背景。'};
+};
 root.setAttribute('data-bc-desktop-host',CFG.kind);root.setAttribute('data-bc-desktop-build',CFG.build);return 'ok';
 })()`;
 }
 
 export function buildDesktopBackgroundCleanup(kind: DesktopCdpHostKind): string {
   return `(()=>{
+    if(window.__beauticodeControlCenterDispose)window.__beauticodeControlCenterDispose();
     if(window.__bcDesktopDispose)window.__bcDesktopDispose();
     if(window.__bcDesktopAbort)window.__bcDesktopAbort.abort();
     if(window.__bcDesktopHistoryRestore)window.__bcDesktopHistoryRestore();
@@ -359,8 +478,9 @@ export function buildDesktopBackgroundCleanup(kind: DesktopCdpHostKind): string 
     }
     for(const name of ['--bc-scrim-val','--bc-bg-blur','--bc-surface-alpha-pct'])root.style.removeProperty(name);
     for(const key of ['Abort','ThemeObserver','ThemeMedia','SettingsObserver','HistoryRestore','PersistStore',
-      'PersistGet','PersistDirty','RestoreState','StateReadOnly','PrepareFile','ApplyResult','PendingFile','Dispose','ApplyGallery',
-      'ApplyRequest','PickRequest','SkinCenterRequest','LibraryRequest','ShowLibrary','Message','TakeBackgroundSwitches']){
+      'PersistGet','PersistDirty','RestoreState','StateReadOnly','PrepareFile','ApplyResult','PendingFile','CancelApply','Dispose','ApplyGallery',
+      'ApplyRequest','PickRequest','SkinCenterRequest','ControlCenterRequest','LibraryRequest','ShowLibrary','Message','TakeBackgroundSwitches',
+      'ControlEditTheme','ControlDeleteTheme','ControlRelinkTheme','ControlClear']){
       delete window['__bcDesktop'+key];
     }
     return 'cleaned';

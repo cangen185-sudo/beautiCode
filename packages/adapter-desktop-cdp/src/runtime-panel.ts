@@ -31,12 +31,12 @@ if(settingsMode){
   var group=node('div','bc-desktop-group');
   pop.appendChild(node('h2',null,CFG.settings.title||CFG.strings.title));
   if(CFG.settings.intro)pop.appendChild(node('p','bc-desktop-intro',CFG.settings.intro));
-  [row(CFG.settings.readability,readability,null,'readability'),row(CFG.strings.dim,dim,null,'dim'),alphaRow,row(CFG.strings.blur,blur,null,'blur'),row(CFG.strings.sound,sound,null,'sound'),linkRow(CFG.strings.importBackground,CFG.strings.chooseFile,'import','图片、MP4 / MOV 视频、场景预览','import'),themePanel,linkRow(CFG.strings.skinCenter,CFG.strings.open,'skin','浏览并一键应用在线皮肤','skin'),linkRow(CFG.strings.wallpaperLibrary,'','library','使用本机已经安装的壁纸','library'),linkRow(CFG.strings.clearBackground,CFG.strings.clear,'clear','恢复原来的外观','clear')].forEach(function(item){group.appendChild(item)});
+  [linkRow(CFG.strings.controlCenter||'控制中心（主题库与诊断）',CFG.strings.open,'control-center','管理全部宿主主题、体检状态并一键修复','skin'),row(CFG.settings.readability,readability,null,'readability'),row(CFG.strings.dim,dim,null,'dim'),alphaRow,row(CFG.strings.blur,blur,null,'blur'),row(CFG.strings.sound,sound,null,'sound'),linkRow(CFG.strings.importBackground,CFG.strings.chooseFile,'import','图片、MP4 / MOV 视频、场景预览','import'),themePanel,linkRow(CFG.strings.skinCenter,CFG.strings.open,'skin','浏览并一键应用在线皮肤','skin'),linkRow(CFG.strings.wallpaperLibrary,'','library','使用本机已经安装的壁纸','library'),linkRow(CFG.strings.clearBackground,CFG.strings.clear,'clear','恢复原来的外观','clear')].forEach(function(item){group.appendChild(item)});
   pop.appendChild(group);
 }else{
   sound=pill(PERSIST.muted?CFG.strings.soundOff:CFG.strings.soundOn,'sound');themes=pill(CFG.strings.choose,'themes');
   alphaRow=row(CFG.strings.transparency,alpha);alphaRow.dataset.alphaRow='true';
-  var items=[row(CFG.strings.dim,dim),row(CFG.strings.blur,blur),alphaRow,row(CFG.strings.sound,sound,'sound'),row(CFG.strings.importBackground,pill(CFG.strings.chooseFile,'import'),'import'),row(CFG.strings.savedThemes,themes,'themes'),row(CFG.strings.skinCenter,pill(CFG.strings.open,'skin'),'skin'),row(CFG.strings.clearBackground,pill(CFG.strings.clear,'clear'),'clear')];
+  var items=[row(CFG.strings.dim,dim),row(CFG.strings.blur,blur),alphaRow,row(CFG.strings.sound,sound,'sound'),row(CFG.strings.importBackground,pill(CFG.strings.chooseFile,'import'),'import'),row(CFG.strings.savedThemes,themes,'themes'),row(CFG.strings.skinCenter,pill(CFG.strings.open,'skin'),'skin'),row(CFG.strings.controlCenter||'主题库与诊断',pill(CFG.strings.open,'control-center'),'control-center'),row(CFG.strings.clearBackground,pill(CFG.strings.clear,'clear'),'clear')];
   items.forEach(function(r,i){pop.appendChild(r);if(i<items.length-1){var s=document.createElement('div');s.className='bc-desktop-sep';pop.appendChild(s)}});
 }
 function syncSound(){if(settingsMode)sound.setAttribute('aria-checked',String(!PERSIST.muted));else sound.textContent=PERSIST.muted?CFG.strings.soundOff:CFG.strings.soundOn}
@@ -132,18 +132,34 @@ function mountMedia(file,kind,el,framed){
     }
   });
 }
+var activeApplyRequestId=null,committedApplyRequests=new Set();
+function rememberCommittedRequest(id){
+  if(!id)return;
+  committedApplyRequests.add(id);
+  if(committedApplyRequests.size>32){
+    var first=committedApplyRequests.values().next().value;
+    if(first)committedApplyRequests.delete(first);
+  }
+}
 async function applyFile(file,meta){
   invalidateMedia();
   var generation=mediaGeneration,kind=mediaKind(file);
-  if(!kind){say(CFG.strings.unsupportedFile);throw new Error('unsupported media')}
+  if(meta&&meta.requestId)activeApplyRequestId=meta.requestId;
+  if(!kind){if(meta&&activeApplyRequestId===meta.requestId)activeApplyRequestId=null;say(CFG.strings.unsupportedFile);throw new Error('unsupported media')}
   var themeName=meta.save?String(meta.name||'').trim().slice(0,80):'';
-  if(meta.save&&!themeName)throw new Error('theme name required');
+  if(meta.save&&!themeName){if(meta&&activeApplyRequestId===meta.requestId)activeApplyRequestId=null;throw new Error('theme name required')}
   var framed=kind==='video'&&CFG.videoFrame;
+  var relink=null;
   var el=document.createElement(framed?'iframe':kind==='video'?'video':'img');
   try{
     await mountMedia(file,kind,el,framed);
     if(disposed||generation!==mediaGeneration)throw new Error('stale media selection');
-  }catch(error){releaseMedia(el);throw error}
+    if(meta.mode==='relink'){
+      relink=planRelink(meta.themeId,meta.path);
+      if(!relink.ok||!relink.active||relink.previous!==meta.previous||relink.kind!==kind)
+        throw new Error('主题已变化，未重新关联。');
+    }
+  }catch(error){if(meta&&activeApplyRequestId===meta.requestId)activeApplyRequestId=null;releaseMedia(el);throw error}
   var old=[].slice.call(stage.querySelectorAll('.bc-media'));
   el.className='bc-media';el.hidden=false;
   if(!framed)stage.appendChild(el);
@@ -160,7 +176,9 @@ async function applyFile(file,meta){
   var previousPath=old.length?PERSIST.wallpaper:null;
   var next=Object.assign({},PERSIST,{schema:CFG.schema,wallpaper:storedPath,cleared:false,themes:PERSIST.themes.slice()});
   var warning='';
-  if(meta.save){
+  if(relink){
+    next=relink.next;
+  }else if(meta.save){
     var index=next.themes.findIndex(function(t){return t.path===storedPath||(meta.provenance&&t.provenance&&t.provenance.source==='hnnulwh'&&t.provenance.sourceSkinId===meta.provenance.sourceSkinId)});
     var found=index<0?null:(next.themes[index]=Object.assign({},next.themes[index]));
     if(!found&&PERSIST.themes.length<200){found={id:meta.themeId||('theme-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7))};next.themes.push(found)}
@@ -177,6 +195,7 @@ async function applyFile(file,meta){
   }
   if(fits()){Object.assign(PERSIST,next);persist();syncThemes()}
   else warning='配置容量不足，本次背景仅在当前窗口生效。';
+  if(meta&&meta.requestId){rememberCommittedRequest(meta.requestId);if(activeApplyRequestId===meta.requestId)activeApplyRequestId=null}
   say(warning||(storedType==='scene'?CFG.strings.appliedScene||CFG.strings.appliedImage:kind==='video'?CFG.strings.appliedVideo:CFG.strings.appliedImage));
   var userSelected=meta.mode==='import'||meta.mode==='gallery'||meta.mode==='theme'||meta.mode==='library';
   // Three pending switches suffice to exhaust the shared, one-time invitation.
@@ -185,6 +204,26 @@ async function applyFile(file,meta){
   }
   return true;
 }
+window.__bcDesktopCancelApply=function(requestId,filePath){
+  if(requestId&&committedApplyRequests.has(requestId))return {status:'committed'};
+  if(requestId&&window.__bcDesktopApplyResult&&window.__bcDesktopApplyResult[requestId]){
+    var r=window.__bcDesktopApplyResult[requestId];
+    if(r.status==='ok')return {status:'committed'};
+    if(r.status==='error')return {status:'failed-not-committed'};
+  }
+  if(requestId&&activeApplyRequestId===requestId){
+    activeApplyRequestId=null;
+    invalidateMedia();
+    if(window.__bcDesktopPendingFile&&window.__bcDesktopPendingFile.requestId===requestId)window.__bcDesktopPendingFile=null;
+    return {status:'cancelled-not-committed'};
+  }
+  if(requestId&&window.__bcDesktopPendingFile&&window.__bcDesktopPendingFile.requestId===requestId){
+    window.__bcDesktopPendingFile=null;
+    return {status:'cancelled-not-committed'};
+  }
+  if(filePath&&PERSIST.wallpaper===filePath)return {status:'committed'};
+  return {status:'unknown'};
+};
 window.__bcDesktopPrepareFile=function(meta,expectedRequestId){
   if(expectedRequestId){
     if(window.__bcDesktopApplyRequest?.requestId!==expectedRequestId)return false;

@@ -121,6 +121,153 @@ function safeErrorCode(error) {
   const code = String(error?.code || 'error');
   return /^[A-Za-z_0-9-]{1,32}$/.test(code) ? code : 'error';
 }
+async function attachPreviewFileWb(c, filePath, inputId) {
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      await c.send('DOM.enable', {}, 3000);
+      let nodeId = 0;
+      const evalRes = await c.send('Runtime.evaluate', {
+        expression: "document.getElementById(" + JSON.stringify(inputId) + ")",
+        returnByValue: false,
+      }, 3000).catch(() => null);
+      const objectId = evalRes?.result?.objectId;
+      if (objectId) {
+        try {
+          const reqNode = await c.send('DOM.requestNode', { objectId }, 3000).catch(() => null);
+          nodeId = reqNode?.nodeId || 0;
+        } finally {
+          await c.send('Runtime.releaseObject', { objectId }, 1500).catch(() => {});
+        }
+      }
+      if (!nodeId) {
+        const doc = await c.send('DOM.getDocument', { depth: 1 }, 3000);
+        const q = await c.send('DOM.querySelector', {
+          nodeId: doc.root.nodeId,
+          selector: '#' + inputId,
+        }, 3000);
+        nodeId = q.result?.nodeId || q.nodeId || 0;
+      }
+      if (!nodeId) {
+        if (attempt === 0) { await new Promise((r) => setTimeout(r, 60)); continue; }
+        return false;
+      }
+      await c.send('DOM.setFileInputFiles', { files: [filePath], nodeId }, 3000);
+      return true;
+    } catch {
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 60));
+    }
+  }
+  return false;
+}
+
+async function enableControlCenter(c) {
+  const binding = core.CONTROL_CENTER_BINDING;
+  await c.send('Runtime.addBinding', { name: binding }, 2000).catch(() => {});
+  const backend = core.createControlCenterBackend({
+    host: 'workbuddy',
+    listCurrentHostThemes: async () => {
+      const raw = await evaluate(c, 'window.__bcPersistGet ? window.__bcPersistGet() : null', 3000).catch(() => null);
+      if (typeof raw !== 'string') return null;
+      const state = JSON.parse(raw);
+      const themes = Array.isArray(state?.themes) ? state.themes : [];
+      return themes.map((t) => ({
+        id: String(t.id),
+        name: String(t.name),
+        type: t.type === 'video' ? 'video' : t.type === 'scene' ? 'scene' : 'image',
+        path: typeof t.path === 'string' ? t.path : undefined,
+        current: !state.cleared && state.activeThemeId === t.id && state.wallpaper === t.path,
+        local: t.type !== 'scene',
+        favorite: t.favorite === true,
+        tags: Array.isArray(t.tags) ? t.tags : [],
+        savedAt: typeof t.savedAt === 'string' ? t.savedAt : '',
+        lastUsedAt: typeof t.lastUsedAt === 'string' ? t.lastUsedAt : '',
+      }));
+    },
+    applyCurrentHostTheme: async (input) => {
+      let targetPath = input.filePath;
+      let themeName = input.name;
+      if (input.themeId && !targetPath) {
+        const raw = await evaluate(c, 'window.__bcPersistGet ? window.__bcPersistGet() : null', 3000);
+        const state = raw ? JSON.parse(raw) : null;
+        const found = Array.isArray(state?.themes) ? state.themes.find((t) => t.id === input.themeId) : null;
+        if (!found?.path) return { ok: false, error: '未找到该主题的本地文件。' };
+        targetPath = found.path;
+        themeName = found.name;
+      }
+      if (!targetPath) return { ok: false, error: '缺少壁纸文件路径。' };
+      const checked = await validateLocalMedia(targetPath);
+      const applied = await evaluate(
+        c,
+        `window.__bcApplyBackgroundPath && window.__bcApplyBackgroundPath(${JSON.stringify(checked.path)}, ${JSON.stringify(input.filePath ? { themeName: themeName || '跨宿主主题' } : { themeId: input.themeId })})`,
+        35000,
+      );
+      return applied ? { ok: true, message: `已应用「${themeName || '背景'}」到 WorkBuddy。` } : { ok: false, error: 'WorkBuddy 背景入口未就绪。' };
+    },
+    clearBackground: async () => {
+      const res = await evaluate(c, 'window.__bcControlClear ? window.__bcControlClear() : { ok: false, error: "入口未就绪。" }', 5000);
+      return res || { ok: false, error: '清除背景失败。' };
+    },
+    pickMedia: async () => {
+      try {
+        const picked = await pickFileNative();
+        if (!picked) return { cancelled: true };
+        return { cancelled: false, path: picked, name: path.basename(picked) };
+      } catch {
+        return { cancelled: true };
+      }
+    },
+    importLocalMedia: async ({ filePath, themeName }) => {
+      const checked = await validateLocalMedia(filePath);
+      const applied = await evaluate(
+        c,
+        `window.__bcApplyBackgroundPath && window.__bcApplyBackgroundPath(${JSON.stringify(checked.path)}, ${JSON.stringify({ themeName })})`,
+        35000,
+      );
+      return applied ? { ok: true, message: `已将「${themeName}」设为背景。` } : { ok: false, error: '导入应用失败。' };
+    },
+    editCurrentHostTheme: async (themeId, patch) => {
+      return await evaluate(c, `window.__bcControlEditTheme ? window.__bcControlEditTheme(${JSON.stringify(themeId)}, ${JSON.stringify(patch)}) : { ok: false, error: "入口未就绪。" }`, 5000);
+    },
+    deleteCurrentHostTheme: async (themeId) => {
+      return await evaluate(c, `window.__bcControlDeleteTheme ? window.__bcControlDeleteTheme(${JSON.stringify(themeId)}) : { ok: false, error: "入口未就绪。" }`, 5000);
+    },
+    relinkCurrentHostTheme: async (themeId, filePath) => {
+      const checked = await validateLocalMedia(filePath);
+      return await evaluate(c, `window.__bcControlRelinkTheme ? window.__bcControlRelinkTheme(${JSON.stringify(themeId)}, ${JSON.stringify(checked.path)}) : { ok: false, error: "入口未就绪。" }`, 35000);
+    },
+    attachPreviewFile: (filePath, inputId) => attachPreviewFileWb(c, filePath, inputId),
+    onlineCatalog: async (query, signal) => {
+      const skins = await core.listApprovedSkins({ query, signal });
+      for (const skin of skins) skinRegistry.set(skin.id, skin);
+      return { ok: true, skins, url: CENTER_URL };
+    },
+    onlineInstall: async (skinId, signal) => {
+      return await installOnlineSkinWorkBuddy(skinId, { connection: c, signal });
+    },
+  });
+  c.onEvent((message) => {
+    if (message.method !== 'Runtime.bindingCalled' || message.params?.name !== binding) return;
+    void (async () => {
+      const parsed = core.parseControlCenterBindingPayload(message.params?.payload);
+      if (!parsed) return;
+      const ctxId = message.params?.executionContextId;
+      if (!Number.isInteger(ctxId)) return;
+      if (await evaluate(c, 'window === window.top', 2000, ctxId).catch(() => false) !== true) return;
+      const { id, request: req } = parsed;
+      let ok = false, reply;
+      try {
+        const finalized = core.finalizeControlCenterBindingResult(await backend.handle(req));
+        ok = finalized.ok;
+        reply = finalized.payload;
+      } catch (error) {
+        ok = false;
+        reply = { ok: false, error: core.sanitizeControlCenterError(error) };
+      }
+      await evaluate(c, `window.__beauticodeControlCenterReply?.(${JSON.stringify(id)},${ok ? 'true' : 'false'},${JSON.stringify(reply)})`, 5000).catch(() => {});
+    })();
+  });
+}
+
 const enableBackgroundSwitchReceipt = createSwitchReceiptHandler({ core, log, safeErrorCode });
 
 // ── 皮肤商城（DSH gallery 对齐）：本地服务 + 浏览器商城页 ─────────────
@@ -167,11 +314,11 @@ const STATE_FILE = path.join(DATA_DIR, 'state.json');
 const gallery = createWorkBuddyGallery({
   core, log, safeErrorCode, DATA_DIR, GALLERY_PORT_BASE, GALLERY_TOKEN, CENTER_URL, diagnostics,
 });
-const { startGalleryServer, assertStableMedia, validateLocalMedia } = gallery;
+const { installOnlineSkinWorkBuddy, skinRegistry, startGalleryServer, assertStableMedia, validateLocalMedia } = gallery;
 const { startWatcher, injectBackgroundUi, updateGalleryConfig, applyAll, cleanupAll } =
   createWorkBuddyPresentation({
     A, core, log, safeErrorCode, themeNameKey, diagnostics, gallery,
-    GALLERY_PORT_BASE, GALLERY_TOKEN, CENTER_URL, STATE_FILE, DEFAULT_WALLPAPER,
+    GALLERY_PORT_BASE, GALLERY_TOKEN, CENTER_URL, STATE_FILE, DEFAULT_WALLPAPER, DATA_DIR,
   });
 
 // ── 原生文件选择器（DSH「宿主接管文件选择」的移植） ────────────────────
@@ -247,6 +394,10 @@ function startPickWatcher(c) {
   return setInterval(async () => {
     if (busy) return; busy = true;
     try {
+      const wantControlCenter = await evaluate(c, 'window.__bcControlCenterRequest || 0');
+      if (wantControlCenter) {
+        await evaluate(c, 'window.__bcControlCenterRequest = 0; window.BeauticodeControlCenter?.open?.({ tab: "library" });');
+      }
       const want = await evaluate(c, 'window.__bcPickRequest || 0');
       if (!want) return;
       await evaluate(c, 'window.__bcPickRequest = 0');
@@ -311,13 +462,35 @@ async function session() {
 async function runConnected(c) {
   const state = { lastThemeFp: '', panelOpen: false, lastCompatibilityFp: '' };
   const galleryReady = startGalleryServer(async (selection) => {
-    const applied = await evaluate(c, 'window.__bcApplyBackgroundPath && window.__bcApplyBackgroundPath(' + JSON.stringify(selection.file) + ',' + JSON.stringify({ themeName: selection.name, provenance: selection.provenance }) + ')');
-    if (applied !== true) throw new Error('WorkBuddy 背景入口未就绪。');
+    const hasHook = await evaluate(c, 'typeof window.__bcApplyBackgroundPath === "function"', 5000).catch(() => false);
+    if (selection.signal?.aborted) {
+      throw core.markNotCommittedError(new Error('皮肤安装已取消。'));
+    }
+    if (!hasHook) {
+      throw core.markNotCommittedError(new Error('WorkBuddy 背景入口未就绪。'));
+    }
+    const applied = await evaluate(
+      c,
+      'window.__bcApplyBackgroundPath(' +
+        JSON.stringify(selection.file) +
+        ',' +
+        JSON.stringify({
+          themeName: selection.name,
+          provenance: selection.provenance,
+          ...(selection.requestId ? { requestId: selection.requestId } : {}),
+        }) +
+        ')',
+      35_000,
+    );
+    if (applied !== true) throw core.markNotCommittedError(new Error('WorkBuddy 背景入口未就绪。'));
   });
   // Mount the entry as soon as the target is usable. Catalog listener setup
   // and the expensive token/surface scans continue in parallel; a late port
   // choice is pushed into the already-mounted entry below.
-  if (!args.once) await enableBackgroundSwitchReceipt(c);
+  if (!args.once) {
+    await enableBackgroundSwitchReceipt(c);
+    await enableControlCenter(c);
+  }
   await injectBackgroundUi(c);
   void galleryReady.then(() => updateGalleryConfig(c));
   await applyAll(c, { injectUi: false });

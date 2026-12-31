@@ -143,6 +143,13 @@ style.textContent='html{--bc-surface-base:#1f1f1f;--bc-surface-alpha-pct:82%;--b
   '.bc-desktop-settings .bc-switch[aria-checked="true"] span{transform:translateX(16px);background:#fff}' +
   '.bc-desktop-settings .bc-desktop-item[data-disabled="true"]{opacity:.38;pointer-events:none}' +
   '.bc-desktop-settings .bc-desktop-msg{min-height:0;padding:8px 2px 0;font-size:12px;opacity:1;color:color-mix(in srgb,currentColor 55%,transparent)}' +
+  '.bc-dw-sidebar-btn{box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;height:32px;margin-top:2px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:14px;font-weight:500;line-height:20px;text-align:left;cursor:pointer;transition:background .15s ease}' +
+  '.bc-dw-sidebar-btn:hover{background:color-mix(in srgb,currentColor 7%,transparent)}' +
+  '.bc-dw-sidebar-btn svg{width:18px;height:18px;flex:none;opacity:.82}' +
+  '.bc-dw-sidebar-btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
+  '.bc-dw-footer-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-right:4px;padding:0;border:0;border-radius:7px;background:transparent;color:inherit;cursor:pointer;flex:none;transition:background .15s ease}' +
+  '.bc-dw-footer-btn:hover{background:color-mix(in srgb,currentColor 8%,transparent)}' +
+  '.bc-dw-footer-btn svg{width:16px;height:16px}' +
   '.bc-desktop-msg{padding:7px 10px 4px;min-height:22px;font-size:12px;opacity:.68}' +
   // The host sets pointer-events:none on body while its own modal is open.
   // The name and theme dialogs are mounted on body, so that value reaches
