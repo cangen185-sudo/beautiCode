@@ -312,10 +312,10 @@ if (!args.port) {
 const STATE_FILE = path.join(DATA_DIR, 'state.json');
 
 const gallery = createWorkBuddyGallery({
-  core, log, safeErrorCode, DATA_DIR, GALLERY_PORT_BASE, GALLERY_TOKEN, CENTER_URL, diagnostics,
+  core, log, safeErrorCode, DATA_DIR, STATE_FILE, readPersistState: file => readPersistState(file), GALLERY_PORT_BASE, GALLERY_TOKEN, CENTER_URL, diagnostics,
 });
 const { installOnlineSkinWorkBuddy, skinRegistry, startGalleryServer, assertStableMedia, validateLocalMedia } = gallery;
-const { startWatcher, injectBackgroundUi, updateGalleryConfig, applyAll, cleanupAll } =
+const { readPersistState, startWatcher, injectBackgroundUi, updateGalleryConfig, applyAll, cleanupAll } =
   createWorkBuddyPresentation({
     A, core, log, safeErrorCode, themeNameKey, diagnostics, gallery,
     GALLERY_PORT_BASE, GALLERY_TOKEN, CENTER_URL, STATE_FILE, DEFAULT_WALLPAPER, DATA_DIR,

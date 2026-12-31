@@ -4,7 +4,7 @@ import path from 'node:path';
 import { evaluate } from './wb-connection.mjs';
 
 export function createWorkBuddyGallery({
-  core, log, safeErrorCode, DATA_DIR, GALLERY_PORT_BASE, GALLERY_TOKEN, CENTER_URL, diagnostics,
+  core, log, safeErrorCode, DATA_DIR, STATE_FILE, readPersistState, GALLERY_PORT_BASE, GALLERY_TOKEN, CENTER_URL, diagnostics,
 }) {
 let galleryConn = null;
 let galleryPort = null;

@@ -398,5 +398,5 @@ function startWatcher(c, state) {
   return setInterval(tick, 1500);
 }
 
-  return { startWatcher, injectBackgroundUi, updateGalleryConfig, applyAll, cleanupAll };
+  return { readPersistState, startWatcher, injectBackgroundUi, updateGalleryConfig, applyAll, cleanupAll };
 }
