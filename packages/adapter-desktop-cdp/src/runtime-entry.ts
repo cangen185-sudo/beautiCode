@@ -1,10 +1,12 @@
-export const entryMount = `var settingsMode=!!CFG.settings;
-var anchor=document.querySelector(CFG.anchorSelector);
+import { buildDesktopAnchorExpression } from "./anchor.js";
+import type { DesktopCdpHostSpec } from "./types.js";
+
+export function entryMount(spec: DesktopCdpHostSpec): string {
+  return `var settingsMode=!!CFG.settings;
+var mountPoint=${buildDesktopAnchorExpression(spec)};
+var anchor=mountPoint.node;
 if(!anchor)return 'no-anchor';
-if(!settingsMode){
-  var anchorLabel=CFG.mount==='cursor'?(anchor.querySelector('.ui-sidebar-menu-button-label')||anchor.querySelector('.agent-sidebar-cell-text')):anchor.querySelector('span.font-medium');
-  if(!anchorLabel||CFG.anchorTexts.indexOf(anchorLabel.textContent.trim())===-1)return 'anchor-text-mismatch';
-}
+if(!mountPoint.matches)return 'anchor-text-mismatch';
 
 function node(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
 function icon(){var ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg');[['viewBox','0 0 24 24'],['width','20'],['height','20'],['fill','none'],['stroke','currentColor'],['stroke-width','1.8'],['stroke-linecap','round'],['stroke-linejoin','round'],['aria-hidden','true']].forEach(function(a){s.setAttribute(a[0],a[1])});var r=document.createElementNS(ns,'rect');[['x','3'],['y','4'],['width','18'],['height','16'],['rx','2']].forEach(function(a){r.setAttribute(a[0],a[1])});var p=document.createElementNS(ns,'path');p.setAttribute('d','m7 15 3-3 2.5 2.5L15 12l3 3');var c=document.createElementNS(ns,'circle');[['cx','8'],['cy','9'],['r','1']].forEach(function(a){c.setAttribute(a[0],a[1])});s.append(r,p,c);return s}
@@ -12,6 +14,10 @@ function glyph(kind){var ns='http://www.w3.org/2000/svg',s=document.createElemen
 var entry;
 if(settingsMode){
   entry=document.createElement('span');entry.id=ENTRY;entry.hidden=true;entry.setAttribute('aria-hidden','true');
+}else if(mountPoint.footer){
+  entry=node('button','bc-doubao-footer');entry.id=ENTRY;entry.type='button';
+  entry.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:none;padding:0;border:0;border-radius:8px;background:transparent;color:inherit;cursor:pointer';
+  entry.setAttribute('aria-label',CFG.strings.entry);entry.title=CFG.strings.entry;entry.append(icon());
 }else if(CFG.mount==='cursor'){
   entry=anchor.cloneNode(true);entry.id=ENTRY;entry.setAttribute('role','button');entry.setAttribute('tabindex','0');entry.setAttribute('aria-label',CFG.strings.entry);entry.setAttribute('data-selected','false');entry.setAttribute('data-action-id','beauticode-background');
   var label=entry.querySelector('.ui-sidebar-menu-button-label')||entry.querySelector('.agent-sidebar-cell-text');if(label)label.textContent=CFG.strings.entry;
@@ -22,6 +28,9 @@ if(settingsMode){
   entry.appendChild(navRow);
 }
 entry.setAttribute('data-bc-desktop',CFG.kind);
-if(settingsMode)document.documentElement.appendChild(entry);else anchor.insertAdjacentElement('afterend',entry);
+if(settingsMode)document.documentElement.appendChild(entry);
+else if(mountPoint.footer)anchor.insertAdjacentElement('beforebegin',entry);
+else anchor.insertAdjacentElement('afterend',entry);
 
 `;
+}

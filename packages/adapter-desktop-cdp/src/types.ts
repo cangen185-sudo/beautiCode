@@ -129,6 +129,8 @@ export interface DesktopCdpHostSpec {
   anchorSelector: string;
   anchorText: string;
   anchorTexts?: readonly string[];
+  /** Verified alternative for a chat sidebar without the optional skills row. */
+  footerAnchorSelector?: string;
   strings: DesktopHostStrings;
   contract: DesktopBackgroundContract;
   theme: DesktopThemeContract;

@@ -1,2 +1,3 @@
+packages/adapter-desktop-cdp/src/anchor.ts text eol=lf
 packages/*/bin/*.mjs text eol=lf
 packages/beauticode-desktop/src/cursor-bundle.mjs text eol=lf

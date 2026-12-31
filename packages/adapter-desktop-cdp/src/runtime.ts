@@ -19,9 +19,6 @@ export function buildDesktopBackgroundInjection(
   const config = {
     kind: spec.kind,
     build: DESKTOP_BACKGROUND_VERSION,
-    anchorSelector: spec.anchorSelector,
-    anchorText: spec.anchorText,
-    anchorTexts: spec.anchorTexts || [spec.anchorText],
     imageExtensions: IMAGE_EXTENSIONS,
     videoExtensions: VIDEO_EXTENSIONS,
     mount: spec.mount,
@@ -40,7 +37,7 @@ var CFG=${JSON.stringify(config)};
 var BC='beauticode-'+CFG.kind+'-background';
 var ENTRY=BC+'-entry', PANEL=BC+'-panel', STYLE=BC+'-style';
 var root=document.documentElement;
-${installedCheck}${entryMount}${themeStyles}var stage=document.getElementById('beauticode-bg-stage');
+${installedCheck}${entryMount(spec)}${themeStyles}var stage=document.getElementById('beauticode-bg-stage');
 if(!stage){stage=document.createElement('div');stage.id='beauticode-bg-stage';stage.setAttribute('data-bc-desktop',CFG.kind);document.body.insertBefore(stage,document.body.firstChild)}
 
 var PERSIST=window.__bcDesktopPersistStore||{schema:CFG.schema,wallpaper:null,cleared:false,dim:49,blur:0,alpha:100,muted:true,readable:true,themes:[],activeThemeId:null};
@@ -181,7 +178,7 @@ ${themePanel}function closePop(){if(!settingsMode)pop.style.display='none'}
 function openPop(){if(settingsMode)return;pop.style.display='block';var safeTop=Math.max(0,Number(CFG.popupTopInset)||12),safeMin=safeTop+1,bottom=12;pop.style.maxHeight=Math.max(0,innerHeight-safeMin-bottom)+'px';var r=entry.getBoundingClientRect(),w=pop.offsetWidth||340,h=pop.offsetHeight||520,x=Math.max(12,Math.min(r.left,innerWidth-w-12)),y=r.bottom+8;if(y+h>innerHeight-bottom)y=r.top-h-8;y=Math.max(safeMin,Math.min(y,innerHeight-bottom-h));pop.style.left=x+'px';pop.style.top=y+'px'}
 if(!settingsMode){
   entry.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();pop.style.display==='block'?closePop():openPop()},{capture:true,signal:aborter.signal});
-  entry.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();entry.click()}},{capture:true,signal:aborter.signal});
+  if(!mountPoint.footer)entry.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();entry.click()}},{capture:true,signal:aborter.signal});
   document.addEventListener('mousedown',function(e){if(pop.style.display==='block'&&!pop.contains(e.target)&&!entry.contains(e.target))closePop()},{signal:aborter.signal});
 }
 
