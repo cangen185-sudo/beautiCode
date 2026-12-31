@@ -1,0 +1,2714 @@
+{
+  "time": "2026-12-31T16:44:47+00:00",
+  "base": "5f0bea8cfa08a37cd3251eb5294e07bb81d8515a",
+  "integration": {
+    "before": "62339eefec4d41a030af129c15b4b9db131013c5",
+    "head": "bbf8aaef4530d5d9ae827c0f884025fdd65e478e",
+    "ci": {
+      "headRefOid": "bbf8aaef4530d5d9ae827c0f884025fdd65e478e",
+      "jobs": [
+        {
+          "name": "browser",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/53000443714/job/164105008283"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/53000443714/job/164105008759"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/53000443714/job/164105008817"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/53000443714/job/164105008860"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "status": "COMPLETED",
+          "conclusion": "SUCCESS",
+          "detailsUrl": "https://github.com/cangen185-sudo/beautiCode/actions/runs/53000443714/job/164105008913"
+        }
+      ],
+      "run": "https://github.com/cangen185-sudo/beautiCode/actions/runs/53000443714"
+    },
+    "suites": {
+      "accepted-22": {
+        "pass": 1233,
+        "fail": 0,
+        "skipped": 100,
+        "cancelled": 0
+      },
+      "accepted-24": {
+        "pass": 1233,
+        "fail": 0,
+        "skipped": 100,
+        "cancelled": 0
+      },
+      "latest-22": {
+        "pass": 1236,
+        "fail": 0,
+        "skipped": 100,
+        "cancelled": 0
+      },
+      "latest-24": {
+        "pass": 1236,
+        "fail": 0,
+        "skipped": 100,
+        "cancelled": 0
+      },
+      "strict-browser": {
+        "pass": 154,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "guard-22": {
+        "pass": 90,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "guard-24": {
+        "pass": 90,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "strict-final": {
+        "pass": 154,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      }
+    }
+  },
+  "stats": {
+    "draft": 15,
+    "CHANGES_REQUESTED": 9,
+    "修复": 18,
+    "ci": 125,
+    "APPROVED": 6,
+    "依赖": 4,
+    "none": 10,
+    "未改": 3
+  },
+  "branches": [
+    {
+      "number": 180,
+      "before": "851c283f12546516d2c9fc5e18f9109000d0d016",
+      "after": "226471084a76028484f59d4dd16eea35812a0ede",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 57,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 75,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 75,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "CIM 响应虽能解析，但命令行为纯空白、数组或对象时，旧逻辑可能将有效锁当成失效锁。现在拒绝不完整的进程记录，保留现有守护。 停止流程结束后再次检查 guardian.lock，遇到活跃、归属不明或尚在写入的锁时保留接线。Linux 枚举忽略路径明确且与守护无关的解释器的数据参数乱码，仍对 Node、sh、自定义解释器和不可核实的路径采取保守处理。 Linux 健康检查直接传递 argv，保留路径中的双引号。",
+      "pr": {
+        "number": 180,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": false,
+        "baseRefName": "main",
+        "headRefName": "fix/codex-guardian-upgrade-handoff",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "226471084a76028484f59d4dd16eea35812a0ede",
+        "reviewDecision": "CHANGES_REQUESTED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000451843/job/164108146015"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000451843/job/164108083429"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000451843/job/164108082162"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000451843/job/164108156430"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000451843/job/164108080664"
+          }
+        ]
+      }
+    },
+    {
+      "number": 181,
+      "before": "19d3c5afd064fb9c134b7fdf591fcfa2566bb952",
+      "after": "5212f970a0aafdba561776b65e9039964bc9b167",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 65,
+        "fail": 0,
+        "skipped": 1,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 66,
+          "fail": 0,
+          "skipped": 1,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 66,
+          "fail": 0,
+          "skipped": 1,
+          "cancelled": 0
+        }
+      },
+      "description": "Windows CloseMainWindow 返回 false 时，旧逻辑仍将停止请求记为成功。现在以 API 返回值为准。使用隔离 PowerShell 替身验证拒绝和接受两条路径。",
+      "pr": {
+        "number": 181,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": false,
+        "baseRefName": "main",
+        "headRefName": "fix/desktop-cdp-startup-repair-safety",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "5212f970a0aafdba561776b65e9039964bc9b167",
+        "reviewDecision": "CHANGES_REQUESTED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938809/job/164096608892"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938809/job/164096609198"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938809/job/164096609212"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938809/job/164096609411"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938809/job/164096609309"
+          }
+        ]
+      }
+    },
+    {
+      "number": 184,
+      "before": "3c1e3dd888cafb459656dce07cbf07296bef2270",
+      "after": "a9260cc788277473f452409d4bd2b4ec720e485b",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 31,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 34,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 34,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "Web 卸载或迁移会漏掉 Desktop 仍使用的旧名称链接或依赖。另一个插件的 config 也会妨碍修复失效桥接路径。现按实际引用保留目录，并在桥接条目内判定自定义配置。",
+      "pr": {
+        "number": 184,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": false,
+        "baseRefName": "main",
+        "headRefName": "fix/dsh-port-lifecycle-install-verify-and-dialogs",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "a9260cc788277473f452409d4bd2b4ec720e485b",
+        "reviewDecision": "CHANGES_REQUESTED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438109/job/164104702924"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438109/job/164104784144"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438109/job/164104705261"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438109/job/164104769560"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438109/job/164104706217"
+          }
+        ]
+      }
+    },
+    {
+      "number": 185,
+      "before": "e5c06020dd7fec8ab8bbe8ac5d78b64ab9b11249",
+      "after": "69467529fa982fa1bde28274de2412b79544f543",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 65,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 110,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 110,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "重新关联后的诊断可能覆盖用户新选的壁纸，诊断抛错也会中断已提交的关联。现在重新核验活动代次和更新时间，诊断失败仍能完成应用。另同步无头页面发现回归。",
+      "pr": {
+        "number": 185,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": false,
+        "baseRefName": "main",
+        "headRefName": "feat/inapp-control-center",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "69467529fa982fa1bde28274de2412b79544f543",
+        "reviewDecision": "CHANGES_REQUESTED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938887/job/164096608795"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938887/job/164096609117"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938887/job/164096609099"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938887/job/164096609072"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938887/job/164096609241"
+          }
+        ]
+      }
+    },
+    {
+      "number": 190,
+      "before": "0b796e1dce30aa91e22f5b616a9326b01d664bb1",
+      "after": "0485da60a687fcf81386dbf80d8e3c1a0963c9c7",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 2,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 2,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "原逻辑跨两次 PowerShell 调用读取和删除启动项，期间的外部替换可能被删除。现通过同一个注册表句柄再次核对类型和内容，发现变化立即停止。回归只使用随机测试注册表项。 同步 #210 的测试依赖。",
+      "pr": {
+        "number": 190,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": false,
+        "baseRefName": "main",
+        "headRefName": "fix/preserve-windows-run-values",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "0485da60a687fcf81386dbf80d8e3c1a0963c9c7",
+        "reviewDecision": "APPROVED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998396899/job/164105028201"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998396899/job/164105027439"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998396899/job/164105098649"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998396899/job/164105025875"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998396899/job/164105028869"
+          }
+        ]
+      }
+    },
+    {
+      "number": 191,
+      "before": "c7bb5da4e170718ce891a2f4df28f70950a4ca9d",
+      "after": "3d0f5180aabb3ff77d02017f8647def0e75eebb1",
+      "group": "依赖",
+      "initialChecks": {
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 14,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 14,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "锁归属逻辑通过原有时序用例。另模拟监控初始化抛错，确认会话只释放一次。当前分支单独审计命中旧 ws 依赖，仅同步 #210 的开发依赖与锁文件。",
+      "pr": {
+        "number": 191,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": false,
+        "baseRefName": "main",
+        "headRefName": "fix/native-watch-1227",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "3d0f5180aabb3ff77d02017f8647def0e75eebb1",
+        "reviewDecision": "APPROVED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998976716/job/164100102078"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998976716/job/164100102591"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998976716/job/164100102642"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998976716/job/164100102758"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998976716/job/164100102655"
+          }
+        ]
+      }
+    },
+    {
+      "number": 192,
+      "before": "be899e0b3eb2b7a791cda2966a224b9912b52955",
+      "after": "3c36914d1703ee459742b508c0ab3f9b31f06ab4",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 25,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 38,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 38,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "缺失入口、无效或冲突的版本信息和伪装成可执行文件的目录曾获得自动修复许可。现在要求可核实的常规文件及安装元数据，继续允许只读诊断。",
+      "pr": {
+        "number": 192,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/native-launch-suite-1227",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "3c36914d1703ee459742b508c0ab3f9b31f06ab4",
+        "reviewDecision": "CHANGES_REQUESTED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939508/job/164100231547"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939508/job/164100187213"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939508/job/164100186135"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939508/job/164100184399"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939508/job/164100240275"
+          }
+        ]
+      }
+    },
+    {
+      "number": 193,
+      "before": "fcb7cba28362c10511d1acaee830ef82ee621edb",
+      "after": "90173c2cab6aa4789a9e2c303424d5f0e5cc2aeb",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 29,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 53,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 53,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "进程查询结构不完整时，保留守护锁和卸载标记。补充残缺响应的卸载用例，同时让正常退出夹具提供系统查询实际返回的路径字段。 停止流程结束后再次检查 guardian.lock，遇到活跃、归属不明或尚在写入的锁时保留接线。Linux 枚举忽略路径明确且与守护无关的解释器的数据参数乱码，仍对 Node、sh、自定义解释器和不可核实的路径采取保守处理。",
+      "pr": {
+        "number": 193,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/native-cleanup-suite-1227",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "90173c2cab6aa4789a9e2c303424d5f0e5cc2aeb",
+        "reviewDecision": "CHANGES_REQUESTED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000451742/job/164105034871"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000451742/job/164105035539"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000451742/job/164105035437"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000451742/job/164105035369"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000451742/job/164105035379"
+          }
+        ]
+      }
+    },
+    {
+      "number": 194,
+      "before": "803ec50982ea96142d177c3586fa74484e340b5d",
+      "after": "612252a70dc455d661e170166a675296982fe6ae",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 54,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 57,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 57,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "同步 DSH 共享目录引用和同层配置判定，覆盖旧版链接、旧版依赖、其他插件持有独立配置时的重装。保留仅检查选定目标及锁内复查。",
+      "pr": {
+        "number": 194,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/native-overlay-1227",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "612252a70dc455d661e170166a675296982fe6ae",
+        "reviewDecision": "CHANGES_REQUESTED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438198/job/164103218274"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438198/job/164103143636"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438198/job/164103146206"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438198/job/164103143226"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438198/job/164103143853"
+          }
+        ]
+      }
+    },
+    {
+      "number": 195,
+      "before": "fa1c30806b1f96b2dc7277922e623d0fa7a9cba6",
+      "after": "04677455cf47b2904f406ab8335a288899c78d4f",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 30,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 34,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 34,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "初始化期间关闭，旧逻辑可能在 stop 返回后重新获得锁。显示设置也可能在解锁后继续写入。现等待启动与显示操作结束，关闭后不再派发新的摸鱼模式或监控恢复。",
+      "pr": {
+        "number": 195,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/dsh-drain-failed-watch-1227",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "04677455cf47b2904f406ab8335a288899c78d4f",
+        "reviewDecision": null,
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938507/job/164099439350"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938507/job/164099385955"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938507/job/164099385576"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938507/job/164099383274"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938507/job/164099382644"
+          }
+        ]
+      }
+    },
+    {
+      "number": 196,
+      "before": "147a842abecd20a5c7dd553957452b4e3b23cebc",
+      "after": "123acd7a7237f426cd979e7fcfeac35dda3ae277",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 27,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 31,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 31,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "连接建立前断开、探测完成时连接已关闭都会阻塞重连或进入失效页面。现在有界等待连接、拒绝断开的会话，并让健康检查与 Doctor 识别覆盖旧注入页面的启动遮罩。",
+      "pr": {
+        "number": 196,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/workbuddy-startup-health-1227",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "123acd7a7237f426cd979e7fcfeac35dda3ae277",
+        "reviewDecision": null,
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939461/job/164100609968"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939461/job/164100610512"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939461/job/164100610834"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939461/job/164100691235"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939461/job/164100608786"
+          }
+        ]
+      }
+    },
+    {
+      "number": 197,
+      "before": "935a3fb267e1d959d32384b79dbd8f9a36d66b90",
+      "after": "85c2080b54a4cc426a7379caa889908bf4160129",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 14,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 56,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 56,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "移除拆分后的样式、入口或面板文件时仍可能报告就绪。通过打包清单限定各宿主的编译模块，在真实暂存包中逐个移除三项，验证仅三个共享桌面宿主受影响。 另同步 #212 的三个隔离浏览器测试文件，保留原断言。",
+      "pr": {
+        "number": 197,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/doubao-greeting-mask-1227",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "85c2080b54a4cc426a7379caa889908bf4160129",
+        "reviewDecision": null,
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53001308156/job/164107941938"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53001308156/job/164107942296"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53001308156/job/164107942351"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53001308156/job/164107942450"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53001308156/job/164107942359"
+          }
+        ]
+      }
+    },
+    {
+      "number": 199,
+      "before": "a08ffe361f53da5b4b0f0b7a7af28cbf88b0b468",
+      "after": "f29eeaee05404735de8298455e3162b92281c67c",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 21,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 22,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 22,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "主进程的可执行路径短暂缺失时不再缓存这次不完整的查询。隔离执行 Windows 监控脚本，验证后续路径可读时只发送一次有效记录。 同步 #210 的测试依赖。",
+      "pr": {
+        "number": 199,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": false,
+        "baseRefName": "main",
+        "headRefName": "fix/native-monitor-1229",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "f29eeaee05404735de8298455e3162b92281c67c",
+        "reviewDecision": "APPROVED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998395886/job/164098162932"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998395886/job/164098162851"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998395886/job/164098162762"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998395886/job/164098162952"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998395886/job/164098162576"
+          }
+        ]
+      }
+    },
+    {
+      "number": 200,
+      "before": "0f134295df8dc41ad053cbbd524b0bca9827f57a",
+      "after": "c0d612107d527a0b1acf3ad072913a311dfa3871",
+      "group": "依赖",
+      "initialChecks": {
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 14,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 14,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "辅助进程重试期间停机不会再拉起进程。独立审计命中旧 ws 依赖，仅同步 #210 的开发依赖和锁文件，未改变守护运行逻辑。",
+      "pr": {
+        "number": 200,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": false,
+        "baseRefName": "main",
+        "headRefName": "fix/native-watchdog-1229",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "c0d612107d527a0b1acf3ad072913a311dfa3871",
+        "reviewDecision": "APPROVED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998977999/job/164100106901"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998977999/job/164100106828"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998977999/job/164100106974"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998977999/job/164100106802"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998977999/job/164100106426"
+          }
+        ]
+      }
+    },
+    {
+      "number": 201,
+      "before": "83b9623be921111ce59a7533ede857fd413cb1a9",
+      "after": "68cdbe9e94e24a0b47a03672ede431a1e5fb53b4",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 56,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 82,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 82,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "单独重装时也核对进程响应结构。拒绝将空白或非字符串命令行视作旧进程已退出，保留安装入口原有的正常重装和错版拒绝验证。 停止流程结束后再次检查 guardian.lock，遇到活跃、归属不明或尚在写入的锁时保留接线。Linux 枚举忽略路径明确且与守护无关的解释器的数据参数乱码，仍对 Node、sh、自定义解释器和不可核实的路径采取保守处理。 Linux 健康检查直接传递 argv，保留路径中的双引号。",
+      "pr": {
+        "number": 201,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/native-confirm-1229",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "68cdbe9e94e24a0b47a03672ede431a1e5fb53b4",
+        "reviewDecision": null,
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000454700/job/164107830443"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000454700/job/164107767508"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000454700/job/164107768424"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000454700/job/164107768546"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/53000454700/job/164107766243"
+          }
+        ]
+      }
+    },
+    {
+      "number": 202,
+      "before": "205064617c24b53501a0315f107bb870ff2ae656",
+      "after": "205064617c24b53501a0315f107bb870ff2ae656",
+      "group": "未改",
+      "initialChecks": {
+        "pass": 25,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "复验商店版短间隔重开和循环保护。另让预检跨过 10 秒边界，过期实例没有占用下一次修复机会。未改源码。",
+      "pr": {
+        "number": 202,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/native-activation-1229",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "205064617c24b53501a0315f107bb870ff2ae656",
+        "reviewDecision": "CHANGES_REQUESTED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52967176264/job/163997739484"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52967176264/job/163997738371"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52967176264/job/163997790674"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52967176264/job/163997737026"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52967176264/job/163997738727"
+          }
+        ]
+      }
+    },
+    {
+      "number": 203,
+      "before": "f68203c183a9458ff4cfb14cda052bb7dd061022",
+      "after": "8009bd03a5df487984a67bd4281f1336c647f6c2",
+      "group": "依赖",
+      "initialChecks": {
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 14,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 14,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "真实临时锁六路并发只有一方获得租约，释放后可重新获得。独立审计命中旧 ws 依赖，仅同步 #210 的开发依赖和锁文件。",
+      "pr": {
+        "number": 203,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": false,
+        "baseRefName": "main",
+        "headRefName": "fix/native-restart-1229",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "8009bd03a5df487984a67bd4281f1336c647f6c2",
+        "reviewDecision": "APPROVED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998980042/job/164100114307"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998980042/job/164100113892"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998980042/job/164100114188"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998980042/job/164100114252"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998980042/job/164100114294"
+          }
+        ]
+      }
+    },
+    {
+      "number": 204,
+      "before": "3edfcf2c5e4198a71fa50bd20bfd970b61d0abb4",
+      "after": "86683f5473812aee21531ad8ec390651e6d04b54",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "含撇号的 YAML 地址加行尾注释后曾被误判为未安装，嵌套 config.name 也可能被误认为入口。现在只检查桥接条目的同层字段并正确还原带注释的引号标量。",
+      "pr": {
+        "number": 204,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/native-yaml-1229",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "86683f5473812aee21531ad8ec390651e6d04b54",
+        "reviewDecision": "CHANGES_REQUESTED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938010/job/164096606601"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938010/job/164096607199"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938010/job/164096607111"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938010/job/164096607108"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938010/job/164096607160"
+          }
+        ]
+      }
+    },
+    {
+      "number": 205,
+      "before": "bec1413ffb0e54cab414a8929ffce6af3f6fee1b",
+      "after": "be4586ad7bd381288d8479e21fe6d9e1ac355f00",
+      "group": "依赖",
+      "initialChecks": {
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 11,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 11,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "三份独立暂存目录并发构建没有改写共享编译输出。独立审计命中旧 ws 依赖，仅同步 #210 的开发依赖和锁文件。",
+      "pr": {
+        "number": 205,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": false,
+        "baseRefName": "main",
+        "headRefName": "fix/native-compile-1229",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "be4586ad7bd381288d8479e21fe6d9e1ac355f00",
+        "reviewDecision": "APPROVED",
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998979664/job/164100114988"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998979664/job/164100115225"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998979664/job/164100114662"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998979664/job/164100115235"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998979664/job/164100115171"
+          }
+        ]
+      }
+    },
+    {
+      "number": 206,
+      "before": "e6acfed323b613674e4fbb09cf652a5e5554cd29",
+      "after": "fe2805fb215e66376abf8b857fb819a946f5ef9a",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "快捷方式现在等待 #196 报告的 host-starting 状态结束。即使旧背景和侧栏都可见，启动遮罩仍在时也不报告 connected。按原评审意见等待 #196 合入后再正式评审。 同步 #210 的测试依赖。",
+      "pr": {
+        "number": 206,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/native-wb-1229",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "fe2805fb215e66376abf8b857fb819a946f5ef9a",
+        "reviewDecision": null,
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998394917/job/164102695368"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998394917/job/164102701208"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998394917/job/164102628484"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998394917/job/164102627210"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998394917/job/164102629266"
+          }
+        ]
+      }
+    },
+    {
+      "number": 207,
+      "before": "d4e9edfc1e416e92866bec3e54aeefcc1717b641",
+      "after": "1a3258354f6e036146923b75e27d26c00ed019d1",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 31,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 31,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "共用桌面渲染模块缺失时不再报告就绪。实际暂存包逐一移除样式、入口、面板模块，核对 Cursor、豆包和豆包工作的状态及其他宿主隔离。",
+      "pr": {
+        "number": 207,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/doubao-sidebar-settings-anchor",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "1a3258354f6e036146923b75e27d26c00ed019d1",
+        "reviewDecision": null,
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998437331/job/164098289237"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998437331/job/164098289430"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998437331/job/164098289139"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998437331/job/164098288880"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998437331/job/164098289190"
+          }
+        ]
+      }
+    },
+    {
+      "number": 208,
+      "before": "18fdc01a8b55b393a71b187c5d3233547ff5e6d5",
+      "after": "18fdc01a8b55b393a71b187c5d3233547ff5e6d5",
+      "group": "未改",
+      "initialChecks": {
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "重新验证桌面和 Linux 帮助、暂存包入口，另在空白用户目录验证帮助命令未写入配置。未改源码。",
+      "pr": {
+        "number": 208,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/desktop-first-run-help",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "18fdc01a8b55b393a71b187c5d3233547ff5e6d5",
+        "reviewDecision": null,
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52967180410/job/163999394663"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52967180410/job/163999395417"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52967180410/job/163999393595"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52967180410/job/163999439892"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52967180410/job/163999395783"
+          }
+        ]
+      }
+    },
+    {
+      "number": 209,
+      "before": "a2116363c45ffdc8c9de2cbb47a77619c8d88c07",
+      "after": "ddb3cb1aa32a77301eaf0cce8e457c41e38303f2",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 41,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 41,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "路径为目录时不再满足运行文件要求。按受限的宿主目录匹配打包清单中的编译模块，覆盖静态列表遗漏的依赖，验证无关宿主和清单中的越界路径不受影响。",
+      "pr": {
+        "number": 209,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/desktop-entry-dependency-checks",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "ddb3cb1aa32a77301eaf0cce8e457c41e38303f2",
+        "reviewDecision": null,
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998437818/job/164098291343"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998437818/job/164098291453"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998437818/job/164098290667"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998437818/job/164098291085"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52998437818/job/164098291284"
+          }
+        ]
+      }
+    },
+    {
+      "number": 210,
+      "before": "67a4a9fe67921959f41c6132753d27fbf84a8302",
+      "after": "67a4a9fe67921959f41c6132753d27fbf84a8302",
+      "group": "未改",
+      "initialChecks": {
+        "pass": 48,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 1,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "独立验证 npm audit 门槛和 mock CDP 用例。已安装版本与锁文件一致，ws 保持为测试依赖。未改源码。",
+      "pr": {
+        "number": 210,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "fix/refresh-ws-audit-dec31",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "67a4a9fe67921959f41c6132753d27fbf84a8302",
+        "reviewDecision": null,
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52966967293/job/164004742159"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52966967293/job/164004666997"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52966967293/job/164004667959"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52966967293/job/164004667307"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52966967293/job/164004665792"
+          }
+        ]
+      }
+    },
+    {
+      "number": 212,
+      "before": "13642662656c25034bea1aec294b1664ee5e4585",
+      "after": "b95b5e5c73b06aff517df5b9b6777e5e866312be",
+      "group": "修复",
+      "initialChecks": {
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0
+      },
+      "focused": {
+        "22": {
+          "pass": 14,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        },
+        "24": {
+          "pass": 14,
+          "fail": 0,
+          "skipped": 0,
+          "cancelled": 0
+        }
+      },
+      "description": "一个畸形页面记录曾让同一快照中后续有效页面无法被发现。现在逐行跳过无效目标和空页面 ID，保留当前浏览器端口及本机地址限制。",
+      "pr": {
+        "number": 212,
+        "author": {
+          "login": "cangen185-sudo"
+        },
+        "isDraft": true,
+        "baseRefName": "main",
+        "headRefName": "test/codex-isolated-page-dec31",
+        "headRepository": {
+          "nameWithOwner": "cangen185-sudo/beautiCode"
+        },
+        "headRefOid": "b95b5e5c73b06aff517df5b9b6777e5e866312be",
+        "reviewDecision": null,
+        "mergeable": "MERGEABLE",
+        "autoMergeRequest": null,
+        "jobs": [
+          {
+            "name": "browser",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939718/job/164101830741"
+          },
+          {
+            "name": "validate (windows-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939718/job/164101828208"
+          },
+          {
+            "name": "validate (windows-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939718/job/164101829938"
+          },
+          {
+            "name": "validate (ubuntu-latest, 22)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939718/job/164101901329"
+          },
+          {
+            "name": "validate (ubuntu-latest, 24)",
+            "conclusion": "SUCCESS",
+            "status": "COMPLETED",
+            "detailsUrl": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939718/job/164101888879"
+          }
+        ]
+      }
+    }
+  ],
+  "failures": [
+    {
+      "pr": "190",
+      "head": "530537ee2281d54ea90a31082e199ab78f417e59",
+      "name": "validate (ubuntu-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997940465/job/164096615587",
+      "issue": "ws 依赖审计"
+    },
+    {
+      "pr": "199",
+      "head": "ec158d436f9e0b35ca5455d9e52d3f75d4e9e213",
+      "name": "validate (windows-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939390/job/164096610572",
+      "issue": "ws 依赖审计"
+    },
+    {
+      "pr": "199",
+      "head": "ec158d436f9e0b35ca5455d9e52d3f75d4e9e213",
+      "name": "validate (windows-latest, 24)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939390/job/164096610501",
+      "issue": "ws 依赖审计"
+    },
+    {
+      "pr": "206",
+      "head": "80419e00703a4117aee18991a6eb60a1e4bcad86",
+      "name": "validate (windows-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939448/job/164096610680",
+      "issue": "ws 依赖审计"
+    },
+    {
+      "pr": "206",
+      "head": "80419e00703a4117aee18991a6eb60a1e4bcad86",
+      "name": "validate (windows-latest, 24)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939448/job/164096610678",
+      "issue": "ws 依赖审计"
+    },
+    {
+      "pr": "206",
+      "head": "80419e00703a4117aee18991a6eb60a1e4bcad86",
+      "name": "validate (ubuntu-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939448/job/164096610745",
+      "issue": "ws 依赖审计"
+    },
+    {
+      "pr": "206",
+      "head": "80419e00703a4117aee18991a6eb60a1e4bcad86",
+      "name": "validate (ubuntu-latest, 24)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939448/job/164096610310",
+      "issue": "ws 依赖审计"
+    },
+    {
+      "pr": "212",
+      "head": "b95b5e5c73b06aff517df5b9b6777e5e866312be",
+      "name": "validate (windows-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939718/job/164096611787",
+      "issue": "文件占用"
+    },
+    {
+      "pr": "195",
+      "head": "04677455cf47b2904f406ab8335a288899c78d4f",
+      "name": "validate (ubuntu-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938507/job/164096608172",
+      "issue": "A05 浏览器页面发现超时"
+    },
+    {
+      "pr": "194",
+      "head": "612252a70dc455d661e170166a675296982fe6ae",
+      "name": "validate (ubuntu-latest, 24)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438198/job/164098292090",
+      "issue": "A05 浏览器页面发现超时"
+    },
+    {
+      "pr": "195",
+      "head": "04677455cf47b2904f406ab8335a288899c78d4f",
+      "name": "validate (ubuntu-latest, 24)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997938507/job/164096608125",
+      "issue": "A05 浏览器页面发现超时"
+    },
+    {
+      "pr": "197",
+      "head": "167f5e9f0067ed560b71e46592607a8feb3a7bce",
+      "name": "validate (ubuntu-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438063/job/164098292303",
+      "issue": "A05 浏览器页面发现超时"
+    },
+    {
+      "pr": "192",
+      "head": "3c36914d1703ee459742b508c0ab3f9b31f06ab4",
+      "name": "validate (ubuntu-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939508/job/164096611399",
+      "issue": "A05 浏览器页面发现超时"
+    },
+    {
+      "pr": "196",
+      "head": "123acd7a7237f426cd979e7fcfeac35dda3ae277",
+      "name": "validate (ubuntu-latest, 24)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997939461/job/164096610765",
+      "issue": "A05 浏览器页面发现超时"
+    },
+    {
+      "pr": "184",
+      "head": "a9260cc788277473f452409d4bd2b4ec720e485b",
+      "name": "browser",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438109/job/164098291837",
+      "issue": "浏览器视频加载超时"
+    },
+    {
+      "pr": "190",
+      "head": "0485da60a687fcf81386dbf80d8e3c1a0963c9c7",
+      "name": "validate (ubuntu-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52998396899/job/164098165201",
+      "issue": "A05 浏览器页面发现超时"
+    },
+    {
+      "pr": "194",
+      "head": "612252a70dc455d661e170166a675296982fe6ae",
+      "name": "validate (ubuntu-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438198/job/164098292069",
+      "issue": "A05 浏览器页面发现超时"
+    },
+    {
+      "pr": "193",
+      "head": "b5e9cf5439801edee0758559a7ac1359308728fa",
+      "name": "validate (windows-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52997940152/job/164096613874",
+      "issue": "PowerShell 查询未确认"
+    },
+    {
+      "pr": "206",
+      "head": "fe2805fb215e66376abf8b857fb819a946f5ef9a",
+      "name": "validate (ubuntu-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52998394917/job/164098160642",
+      "issue": "A05 浏览器页面发现超时"
+    },
+    {
+      "pr": "194",
+      "head": "612252a70dc455d661e170166a675296982fe6ae",
+      "name": "validate (windows-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438198/job/164098292239",
+      "issue": "PowerShell 查询未确认"
+    },
+    {
+      "pr": "197",
+      "head": "167f5e9f0067ed560b71e46592607a8feb3a7bce",
+      "name": "validate (ubuntu-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438063/job/164102824660",
+      "issue": "CDP 页面方法不可用"
+    },
+    {
+      "pr": "180",
+      "head": "226471084a76028484f59d4dd16eea35812a0ede",
+      "name": "validate (ubuntu-latest, 24)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/53000451843/job/164105034909",
+      "issue": "A05 浏览器页面发现超时"
+    },
+    {
+      "pr": "201",
+      "head": "68cdbe9e94e24a0b47a03672ede431a1e5fb53b4",
+      "name": "validate (ubuntu-latest, 24)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/53000454700/job/164105044142",
+      "issue": "A05 浏览器页面发现超时"
+    },
+    {
+      "pr": "197",
+      "head": "167f5e9f0067ed560b71e46592607a8feb3a7bce",
+      "name": "validate (ubuntu-latest, 22)",
+      "job": "https://github.com/starsstreaming/beautiCode/actions/runs/52998438063/job/164105752401",
+      "issue": "A05 浏览器页面发现超时"
+    }
+  ],
+  "conflicts": [
+    {
+      "left": "180",
+      "right": "207",
+      "tree": "714110500aa91df5a8fd53339d857d0dbc645df6",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "180",
+      "right": "208",
+      "tree": "44ece244fb24c1a5346608cac65e6c46bb2d4a8e",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "180",
+      "right": "209",
+      "tree": "2b7e31456316056320a613356c5fe9ba2686f428",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "185",
+      "right": "196",
+      "tree": "8e7f1f1f3a7d4366c6044cbfbd36bb102bf360ad",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/core/test/gallery-transaction.test.js",
+        "CONFLICT (content): Merge conflict in scripts/wb-cdp-runner.mjs"
+      ]
+    },
+    {
+      "left": "185",
+      "right": "197",
+      "tree": "118205f16ed9b8ba53d5e18880a80afe77c73b59",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/adapter-desktop-cdp/src/runtime.ts"
+      ]
+    },
+    {
+      "left": "185",
+      "right": "207",
+      "tree": "df72b6ff208dc5b117523e5ff9c361360e48e287",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/adapter-desktop-cdp/src/runtime.ts"
+      ]
+    },
+    {
+      "left": "192",
+      "right": "207",
+      "tree": "2d92c8b5da1eb60f01188bde5ac807ac2e7fac71",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "192",
+      "right": "208",
+      "tree": "28a2322cd6c1aaa5a167c288d15344b78e06e8cd",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "192",
+      "right": "209",
+      "tree": "e10c416f810569608354e29d6c04283fb399bbf2",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "193",
+      "right": "207",
+      "tree": "40946c6d7b97ba2d4907a97c0567930df9521f08",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "193",
+      "right": "208",
+      "tree": "019cbf13dfbe3fee9df08307d3b6082929a18080",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "193",
+      "right": "209",
+      "tree": "a806bf59f1366ed9aa51517ec65218d1f8351b92",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "194",
+      "right": "204",
+      "tree": "0fdbb2b604ada895242797f2c61ad4acf088d5f7",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/dsh-installation.mjs"
+      ]
+    },
+    {
+      "left": "196",
+      "right": "207",
+      "tree": "095acd14ce83f6c6a8a2e135e6aa0b1f6c89e7d6",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "196",
+      "right": "208",
+      "tree": "9810ca047ee27c6ae5278500ec268b78989a9e93",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "196",
+      "right": "209",
+      "tree": "3e959909142e6b55051e4b9810a7982be4098994",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "201",
+      "right": "207",
+      "tree": "4441bce0ca08f92c9358bd19b33131b65f7de109",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "201",
+      "right": "208",
+      "tree": "ef8e4f63e612df195a4dadb73905c5a184c22ecd",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "201",
+      "right": "209",
+      "tree": "1374ccd1b0d607dad3c9ac6276be4f7926035dab",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "202",
+      "right": "207",
+      "tree": "c0a174f7c9f931353677d9a9ad3a6c9c6d3f6f46",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "202",
+      "right": "208",
+      "tree": "788498011170f5c00b89891de6e72cb60e4f54de",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    },
+    {
+      "left": "202",
+      "right": "209",
+      "tree": "4e3db7d156e84e514471c12e39cfb4ddc78dfc63",
+      "conflicts": [
+        "CONFLICT (content): Merge conflict in packages/beauticode-desktop/src/index.mjs"
+      ]
+    }
+  ],
+  "pairCount": 300,
+  "patchValidation": {
+    "all": {
+      "source": "62339eefec4d41a030af129c15b4b9db131013c5",
+      "head": "bbf8aaef4530d5d9ae827c0f884025fdd65e478e",
+      "tree": "7a8756e8065045f501d5a984a9c31e13c04ef1cb",
+      "sha256": "4e05e24518d3839d0c5f7ab03523615916e761359c52de00e5ac78f2158a0917",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "integrations/codex-desktop/guardian-command.mjs",
+        "integrations/codex-desktop/guardian-lock.mjs",
+        "integrations/codex-desktop/guardian-process.mjs",
+        "integrations/codex-desktop/health.mjs",
+        "integrations/codex-desktop/task-wiring.mjs",
+        "integrations/deepseek-harness/cli.js",
+        "integrations/deepseek-harness/profile-patch.mjs",
+        "integrations/deepseek-harness/test/profile-references.test.mjs",
+        "integrations/deepseek-harness/test/quoted-home.test.mjs",
+        "packages/adapter-codex/src/startup-repair.ts",
+        "packages/adapter-codex/test/adapter-startup.test.js",
+        "packages/adapter-codex/test/codex-run-preservation.test.js",
+        "packages/adapter-codex/test/codex-uninstall-marker.test.js",
+        "packages/adapter-codex/test/guardian-query-shape.test.js",
+        "packages/adapter-codex/test/headless-page.js",
+        "packages/adapter-codex/test/headless-page.test.js",
+        "packages/adapter-codex/test/linux-health-argv.test.js",
+        "packages/adapter-codex/test/monitor-generation.test.js",
+        "packages/adapter-desktop-cdp/src/repair-restart.ts",
+        "packages/adapter-desktop-cdp/test/windows-close.test.js",
+        "packages/adapter-dsh/src/session-display.ts",
+        "packages/adapter-dsh/src/session.ts",
+        "packages/adapter-dsh/test/session-shutdown.test.js",
+        "packages/adapter-workbuddy/src/health.ts",
+        "packages/adapter-workbuddy/test/health.test.js",
+        "packages/adapter-workbuddy/test/runner-boundaries.test.js",
+        "packages/beauticode-desktop/src/control-actions.mjs",
+        "packages/beauticode-desktop/src/cursor-bundle.mjs",
+        "packages/beauticode-desktop/src/doctor.mjs",
+        "packages/beauticode-desktop/src/dsh-installation.mjs",
+        "packages/beauticode-desktop/src/index.mjs",
+        "packages/beauticode-desktop/src/runtime-files.mjs",
+        "packages/beauticode-desktop/test/cursor-launch.test.mjs",
+        "packages/beauticode-desktop/test/entry-dependencies.test.mjs",
+        "packages/beauticode-desktop/test/renderer-fragments.test.mjs",
+        "packages/beauticode-desktop/test/workbuddy-shortcut.test.mjs",
+        "packages/beauticode-desktop/test/workbuddy-startup.test.mjs",
+        "packages/core/test/control-center-relink.test.js",
+        "scripts/quick-launch.mjs",
+        "scripts/wb-cdp-runner.mjs",
+        "scripts/wb-connection.mjs"
+      ],
+      "composed": {}
+    },
+    "180": {
+      "source": "851c283f12546516d2c9fc5e18f9109000d0d016",
+      "head": "226471084a76028484f59d4dd16eea35812a0ede",
+      "tree": "fb220dd07de954de6ad4fdae3b43feb8eb288e59",
+      "sha256": "e8e39faeab4acc844396db7c713cb2375936a86ea963c89f133004e9d9b17144",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "integrations/codex-desktop/guardian-command.mjs",
+        "integrations/codex-desktop/guardian-lock.mjs",
+        "integrations/codex-desktop/guardian-process.mjs",
+        "integrations/codex-desktop/health.mjs",
+        "packages/adapter-codex/test/guardian-query-shape.test.js",
+        "packages/adapter-codex/test/linux-health-argv.test.js"
+      ],
+      "composed": {}
+    },
+    "181": {
+      "source": "19d3c5afd064fb9c134b7fdf591fcfa2566bb952",
+      "head": "5212f970a0aafdba561776b65e9039964bc9b167",
+      "tree": "787bda4a9b4a618bf09cfffc1f490ef557a0a67c",
+      "sha256": "06f76cf53071bc524ec90c4f2d9ed3000f8b5f8cf9785c921e22262d26637f78",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "packages/adapter-desktop-cdp/src/repair-restart.ts",
+        "packages/adapter-desktop-cdp/test/windows-close.test.js"
+      ],
+      "composed": {}
+    },
+    "184": {
+      "source": "3c1e3dd888cafb459656dce07cbf07296bef2270",
+      "head": "a9260cc788277473f452409d4bd2b4ec720e485b",
+      "tree": "61d0f46b006017a8bb77c809f0ebcd54d58effbf",
+      "sha256": "1159cd1d228d3502f30f348561152b849977596d21c2a3278a646dca5834ce82",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "integrations/deepseek-harness/test/profile-references.test.mjs"
+      ],
+      "composed": {
+        "integrations/deepseek-harness/cli.js": [],
+        "integrations/deepseek-harness/profile-patch.mjs": []
+      }
+    },
+    "185": {
+      "source": "e5c06020dd7fec8ab8bbe8ac5d78b64ab9b11249",
+      "head": "69467529fa982fa1bde28274de2412b79544f543",
+      "tree": "42eb61911ca4a8536a9826780eeab6226703b2de",
+      "sha256": "5366c8fd6a85893129b1a909ee75d03feb0c84fd6a243bb196fb1bd51f94b9a7",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "packages/adapter-codex/test/headless-page.js",
+        "packages/adapter-codex/test/headless-page.test.js",
+        "packages/beauticode-desktop/src/control-actions.mjs",
+        "packages/core/test/control-center-relink.test.js"
+      ],
+      "composed": {}
+    },
+    "190": {
+      "source": "0b796e1dce30aa91e22f5b616a9326b01d664bb1",
+      "head": "0485da60a687fcf81386dbf80d8e3c1a0963c9c7",
+      "tree": "d1f7d0bd90a1427035a163e14e8a7ffece9f6725",
+      "sha256": "d695637d0a8b96edd14cf0d163d086a1c204025b2dddd1dbe3034175baf2f0bd",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "integrations/codex-desktop/task-wiring.mjs",
+        "package-lock.json",
+        "packages/adapter-codex/package.json",
+        "packages/adapter-codex/test/codex-run-preservation.test.js"
+      ],
+      "composed": {}
+    },
+    "191": {
+      "source": "c7bb5da4e170718ce891a2f4df28f70950a4ca9d",
+      "head": "3d0f5180aabb3ff77d02017f8647def0e75eebb1",
+      "tree": "d7fdfbeed6f5d70c8136bd745a05870d1fe56076",
+      "sha256": "600f00b047ad905caf87fac678c44c37bd31d8b4c43e010c208ce9fb6fcfd53f",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "package-lock.json",
+        "packages/adapter-codex/package.json"
+      ],
+      "composed": {}
+    },
+    "192": {
+      "source": "be899e0b3eb2b7a791cda2966a224b9912b52955",
+      "head": "3c36914d1703ee459742b508c0ab3f9b31f06ab4",
+      "tree": "ff9879e83bb66c2860be237c32cbbb34883af5a0",
+      "sha256": "dd3bfa8140fcc04aefa662cebdcfb0cc2bb8c61c9d667de0ba8d502f07453d66",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "packages/beauticode-desktop/src/cursor-bundle.mjs",
+        "packages/beauticode-desktop/test/cursor-launch.test.mjs"
+      ],
+      "composed": {}
+    },
+    "193": {
+      "source": "fcb7cba28362c10511d1acaee830ef82ee621edb",
+      "head": "90173c2cab6aa4789a9e2c303424d5f0e5cc2aeb",
+      "tree": "855135d417d944d438f36fe373e7f43414bf91e0",
+      "sha256": "bede6ee2dd9828835e499a1fa2ca07c8c5134128b8a3d7706ab31e07afda393f",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "integrations/codex-desktop/guardian-command.mjs",
+        "integrations/codex-desktop/guardian-lock.mjs",
+        "integrations/codex-desktop/guardian-process.mjs",
+        "packages/adapter-codex/test/codex-uninstall-marker.test.js",
+        "packages/adapter-codex/test/guardian-query-shape.test.js"
+      ],
+      "composed": {}
+    },
+    "194": {
+      "source": "803ec50982ea96142d177c3586fa74484e340b5d",
+      "head": "612252a70dc455d661e170166a675296982fe6ae",
+      "tree": "a6bbd7943cc2c222cd5c995965278dec1acaf021",
+      "sha256": "f09aa17475b5dbebd05256c8da99f5d4c7e01fffd9f0afc7c0e541799714cefc",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "integrations/deepseek-harness/cli.js",
+        "integrations/deepseek-harness/test/profile-references.test.mjs"
+      ],
+      "composed": {
+        "integrations/deepseek-harness/profile-patch.mjs": []
+      }
+    },
+    "195": {
+      "source": "fa1c30806b1f96b2dc7277922e623d0fa7a9cba6",
+      "head": "04677455cf47b2904f406ab8335a288899c78d4f",
+      "tree": "5afe0686f801f6eefadf063795ac8b42e7e11c1b",
+      "sha256": "a4b518d7e4903d203afda3fdf472124b6a2cb9b5eccaf9c00667b6438affc7bf",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "packages/adapter-dsh/src/session-display.ts",
+        "packages/adapter-dsh/src/session.ts",
+        "packages/adapter-dsh/test/session-shutdown.test.js"
+      ],
+      "composed": {}
+    },
+    "196": {
+      "source": "147a842abecd20a5c7dd553957452b4e3b23cebc",
+      "head": "123acd7a7237f426cd979e7fcfeac35dda3ae277",
+      "tree": "f6bc3b108107c73a910f714db569bab5506ceb60",
+      "sha256": "f6121e7314479f8192091c345480e3779214c85fa79f98d43bdae1d84f5df8d9",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "packages/adapter-workbuddy/src/health.ts",
+        "packages/adapter-workbuddy/test/health.test.js",
+        "packages/adapter-workbuddy/test/runner-boundaries.test.js",
+        "packages/beauticode-desktop/src/doctor.mjs",
+        "packages/beauticode-desktop/test/workbuddy-startup.test.mjs",
+        "scripts/wb-connection.mjs"
+      ],
+      "composed": {
+        "scripts/wb-cdp-runner.mjs": []
+      }
+    },
+    "197": {
+      "source": "935a3fb267e1d959d32384b79dbd8f9a36d66b90",
+      "head": "85c2080b54a4cc426a7379caa889908bf4160129",
+      "tree": "81e062cda85d0088e3f374ef1d4652ab07a552a5",
+      "sha256": "1bb13eeead17f9bb4f3742f4a12c9fcaf0b94450e9fc01fccdc759a2fe5689a6",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "packages/adapter-codex/test/headless-page.js",
+        "packages/adapter-codex/test/headless-page.test.js",
+        "packages/beauticode-desktop/src/runtime-files.mjs",
+        "packages/beauticode-desktop/test/renderer-fragments.test.mjs"
+      ],
+      "composed": {
+        "packages/adapter-codex/test/codex-health.test.js": [],
+        "packages/beauticode-desktop/src/index.mjs": []
+      }
+    },
+    "199": {
+      "source": "a08ffe361f53da5b4b0f0b7a7af28cbf88b0b468",
+      "head": "f29eeaee05404735de8298455e3162b92281c67c",
+      "tree": "ba6d0e2f8c3e7ffce2ed2bcceac84e450795dcac",
+      "sha256": "1a51532a64e1976fbfb121bc46875cc0bdfcf1cb7259ac62921d36a5f13e9424",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "package-lock.json",
+        "packages/adapter-codex/package.json",
+        "packages/adapter-codex/test/monitor-generation.test.js"
+      ],
+      "composed": {
+        "packages/adapter-codex/src/startup-repair.ts": [],
+        "packages/adapter-codex/test/adapter-startup.test.js": []
+      }
+    },
+    "200": {
+      "source": "0f134295df8dc41ad053cbbd524b0bca9827f57a",
+      "head": "c0d612107d527a0b1acf3ad072913a311dfa3871",
+      "tree": "921201181715234d61656f770733b16f666c4ce1",
+      "sha256": "600f00b047ad905caf87fac678c44c37bd31d8b4c43e010c208ce9fb6fcfd53f",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "package-lock.json",
+        "packages/adapter-codex/package.json"
+      ],
+      "composed": {}
+    },
+    "201": {
+      "source": "83b9623be921111ce59a7533ede857fd413cb1a9",
+      "head": "68cdbe9e94e24a0b47a03672ede431a1e5fb53b4",
+      "tree": "3a1475f0b8fe7104bf5219d878940773e9c05b6f",
+      "sha256": "e8e39faeab4acc844396db7c713cb2375936a86ea963c89f133004e9d9b17144",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "integrations/codex-desktop/guardian-command.mjs",
+        "integrations/codex-desktop/guardian-lock.mjs",
+        "integrations/codex-desktop/guardian-process.mjs",
+        "integrations/codex-desktop/health.mjs",
+        "packages/adapter-codex/test/guardian-query-shape.test.js",
+        "packages/adapter-codex/test/linux-health-argv.test.js"
+      ],
+      "composed": {}
+    },
+    "203": {
+      "source": "f68203c183a9458ff4cfb14cda052bb7dd061022",
+      "head": "8009bd03a5df487984a67bd4281f1336c647f6c2",
+      "tree": "bc9fcf68d52dbabcbcd05c0f7959a2b3e6a804f5",
+      "sha256": "600f00b047ad905caf87fac678c44c37bd31d8b4c43e010c208ce9fb6fcfd53f",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "package-lock.json",
+        "packages/adapter-codex/package.json"
+      ],
+      "composed": {}
+    },
+    "204": {
+      "source": "3edfcf2c5e4198a71fa50bd20bfd970b61d0abb4",
+      "head": "86683f5473812aee21531ad8ec390651e6d04b54",
+      "tree": "16947a0da2c5a4187e04ae18de0ffe31fa1192bf",
+      "sha256": "70d454e0922db5db027b17754082ffacb072b5284ac212903ee9ad0d81138da4",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "integrations/deepseek-harness/test/quoted-home.test.mjs"
+      ],
+      "composed": {
+        "packages/beauticode-desktop/src/dsh-installation.mjs": []
+      }
+    },
+    "205": {
+      "source": "bec1413ffb0e54cab414a8929ffce6af3f6fee1b",
+      "head": "be4586ad7bd381288d8479e21fe6d9e1ac355f00",
+      "tree": "5291cad83754f3ccc910779a97aa46cee0fa3f07",
+      "sha256": "600f00b047ad905caf87fac678c44c37bd31d8b4c43e010c208ce9fb6fcfd53f",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "package-lock.json",
+        "packages/adapter-codex/package.json"
+      ],
+      "composed": {}
+    },
+    "206": {
+      "source": "e6acfed323b613674e4fbb09cf652a5e5554cd29",
+      "head": "fe2805fb215e66376abf8b857fb819a946f5ef9a",
+      "tree": "ef60a46f51fe670e7a95b395ddd2ebf3e813be23",
+      "sha256": "1c9c930def7287885b042d93ffa148b26e762a6a2b673e3c257d2c234a2b91a1",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "package-lock.json",
+        "packages/adapter-codex/package.json",
+        "packages/beauticode-desktop/test/workbuddy-shortcut.test.mjs"
+      ],
+      "composed": {
+        "scripts/quick-launch.mjs": []
+      }
+    },
+    "207": {
+      "source": "d4e9edfc1e416e92866bec3e54aeefcc1717b641",
+      "head": "1a3258354f6e036146923b75e27d26c00ed019d1",
+      "tree": "619390ddadae996fcd6c8956437ff366dcf8826f",
+      "sha256": "ed6b60908c0e5715afd4a18984862abc40c33e83aaf4e96f6cbf66b77917e705",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "packages/beauticode-desktop/src/runtime-files.mjs",
+        "packages/beauticode-desktop/test/renderer-fragments.test.mjs"
+      ],
+      "composed": {
+        "packages/beauticode-desktop/src/index.mjs": []
+      }
+    },
+    "209": {
+      "source": "a2116363c45ffdc8c9de2cbb47a77619c8d88c07",
+      "head": "ddb3cb1aa32a77301eaf0cce8e457c41e38303f2",
+      "tree": "3be132d9ce52506884dadfeeb7accac5af1e3638",
+      "sha256": "7003a2d79dbfbaa829fc33733120b2545b00eaefb97ea0397d4a0aa70453d74a",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "packages/beauticode-desktop/src/runtime-files.mjs",
+        "packages/beauticode-desktop/test/entry-dependencies.test.mjs"
+      ],
+      "composed": {
+        "packages/beauticode-desktop/src/index.mjs": []
+      }
+    },
+    "212": {
+      "source": "13642662656c25034bea1aec294b1664ee5e4585",
+      "head": "b95b5e5c73b06aff517df5b9b6777e5e866312be",
+      "tree": "4db6d5bea77753800f0205adf1878fa55dfdb1ad",
+      "sha256": "f2b1ae7a028179fb231d871191b7f651a87d73f407db0d08fa1d3ced4336b55f",
+      "forward": true,
+      "reverse": true,
+      "identical": [
+        "packages/adapter-codex/test/headless-page.js",
+        "packages/adapter-codex/test/headless-page.test.js"
+      ],
+      "composed": {}
+    }
+  }
+}
