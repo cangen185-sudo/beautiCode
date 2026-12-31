@@ -9,6 +9,7 @@ import { createXdgAutostartAdapter } from './xdg-autostart.mjs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { resolveRegisteredExecutable, writeVerifiedExecutableRecord } from '../packages/beauticode-desktop/src/windows-host-install.mjs';
 import {
+  createDesktopWindowsStartup,
   isManagedDesktopRunner,
   startDesktopGuardian,
   withDesktopWiringRollback,
@@ -18,7 +19,6 @@ import {
   beautiCodeLocalRoot,
   discardStableRuntime,
   hostRuntimeRoot,
-  renderWindowsStartupVbs,
   renderXdgDesktopEntry,
   resolveNodeExecutable,
   rewriteRuntimeWorkspaceImports,
@@ -27,7 +27,6 @@ import {
   startWindowsStartupVbs,
   startupDirectory,
   syncStableRuntime,
-  writeTextAtomic,
   xdgAutostartPath,
 } from './portable-runtime.mjs';
 
@@ -67,6 +66,11 @@ const runnerContext = { host: args.host, stableHostRoot, sourceRunner: RUNNER, p
 const linuxAutostart = IS_LINUX
   ? createXdgAutostartAdapter(path.join(stableHostRoot, 'launcher.sh'), { file: startupVbs, args: runnerArgs })
   : null;
+const windowsAutostart = IS_LINUX ? null : createDesktopWindowsStartup({
+  startup: startupVbs, legacy: legacyStartupVbs,
+  launcher: path.join(stableHostRoot, 'launcher.ps1'), args: runnerArgs,
+});
+const autostart = linuxAutostart ?? windowsAutostart;
 
 const DESKTOP_RUNTIME_PREFIXES = [
   'scripts/desktop-cdp-runner.mjs',
@@ -296,18 +300,16 @@ if (args.command === 'status') {
 }
 
 if (args.command === 'uninstall') {
-  linuxAutostart?.assertAbsentOrOwned();
+  autostart.assertAbsentOrOwned();
   stopRunner();
   cleanPage();
-  if (linuxAutostart) linuxAutostart.removeOwned();
-  else { try { fs.unlinkSync(startupVbs); } catch {} }
-  if (!IS_LINUX) { try { fs.unlinkSync(legacyStartupVbs); } catch {} }
+  autostart.removeOwned();
   process.stdout.write(`${args.host} 背景守护已卸载；独立主题状态保留在 ${dataDir}\n`);
   process.exit(0);
 }
 
 if (args.command === 'install') {
-linuxAutostart?.assertAbsentOrOwned();
+autostart.assertAbsentOrOwned();
 fs.mkdirSync(dataDir, { recursive: true });
 if (fs.existsSync(path.join(REPO, 'package-lock.json'))) {
   const compiler = path.join(REPO, 'node_modules', 'typescript', 'bin', 'tsc');
@@ -324,6 +326,7 @@ const startFromStartup = () => {
     if (!startDetachedLauncher(stableRuntime.launcher, runnerArgs)) throw new Error('startup-launch-failed');
     return;
   }
+  windowsAutostart.assertOwned();
   const result = startWindowsStartupVbs(startupVbs);
   if (!result.ok) throw new Error('startup-launch-failed');
 };
@@ -333,10 +336,11 @@ try {
     pointerPath: stableRuntime.pointerPath,
     startupVbs,
     executableRecord: path.join(dataDir, 'executable.json'),
-    restoreStartup: linuxAutostart ? (previous) => linuxAutostart.restore(previous) : undefined,
+    restoreStartup: (previous) => autostart.restore(previous),
     run: async () => {
       // Resolve ambiguity inside the rollback boundary, before stopping a live runner.
       if (!IS_LINUX) await writeVerifiedExecutableRecord(args.host, dataDir);
+      autostart.assertAbsentOrOwned();
       stopRunner();
       await activateStableRuntime(stableRuntime, { startupLogPath: logFile });
       fs.mkdirSync(path.dirname(startupVbs), { recursive: true });
@@ -348,7 +352,7 @@ try {
           args: runnerArgs,
         }));
       } else {
-        await writeTextAtomic(startupVbs, renderWindowsStartupVbs({ launcher: stableRuntime.launcher, args: runnerArgs }));
+        windowsAutostart.install();
       }
       try {
         return await startDesktopGuardian({
@@ -370,6 +374,6 @@ try {
   }
   throw error;
 }
-if (!IS_LINUX && path.resolve(legacyStartupVbs) !== path.resolve(startupVbs)) fs.rmSync(legacyStartupVbs, { force: true });
+windowsAutostart?.removeLegacy();
 process.stdout.write(`${args.host} 背景守护已安装并启动（PID ${guardian.pid}）。\n`);
 }
