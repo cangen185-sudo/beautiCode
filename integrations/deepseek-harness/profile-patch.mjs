@@ -25,7 +25,8 @@ function packageInsert(pluginName) {
 }
 
 function splitDocument(text) {
-  const header = /^(?:(?:[ \t]*(?:#.*)?|%[^\r\n]*)\r?\n)*---[ \t]*(?:#[^\r\n]*)?(?:\r?\n|$)/.exec(text)?.[0] || "";
+  const bom = text.startsWith("\uFEFF") ? "\uFEFF" : "";
+  const header = bom + (/^(?:(?:[ \t]*(?:#.*)?|%[^\r\n]*)\r?\n)*---[ \t]*(?:#[^\r\n]*)?(?:\r?\n|$)/.exec(text.slice(bom.length))?.[0] || "");
   const rest = text.slice(header.length);
   const end = /^\.\.\.[ \t]*(?:#.*)?\r?$/m.exec(rest);
   const content = end ? rest.slice(0, end.index) : rest;
@@ -115,29 +116,49 @@ function stripBridge(text) {
 function overlayPayload(text) {
   return text
     .split(/\r?\n/)
-    .map((line) => line.trim())
-    .filter((line) => line && !line.startsWith("#"))
+    .map((line) => line.split("#", 1)[0].trim())
+    .filter(Boolean)
     .join("\n");
 }
 
 function isEmptyOverlay(text) {
   const payload = overlayPayload(text);
-  return payload === "" || /^\[\](?:[ \t]+#.*)?$/.test(payload);
+  return payload === "" || /^\[\s*\]$/.test(payload);
+}
+
+// Appending a block item to a flow collection corrupts the entire document.
+// Reject unfamiliar layouts before copying a plugin or updating another profile.
+export function checkOverlayForInstall(text) {
+  const { content } = splitDocument(text);
+  const payload = overlayPayload(content);
+  if (!isEmptyOverlay(content) && !/^-(?:[ \t]|\n|$)/.test(payload)) {
+    throw new Error("Unsupported DSH overlay. Use a block list or an empty array.");
+  }
 }
 
 // DSH seeds overlays as `# comment\n[]`. `[]` is already a complete YAML
 // document, so appending `- insert:` makes js-yaml throw.
 function keptOverlay(text) {
-  const withoutFlowEmpty = text
-    .split(/\r?\n/)
-    .filter((line) => !/^\[\][ \t]*(?:#.*)?$/.test(line))
-    .join("\n");
-  if (isEmptyOverlay(withoutFlowEmpty)) return "";
-  return withoutFlowEmpty;
+  if (!isEmptyOverlay(text)) return text;
+  // An empty sequence is replaced by the installer entry. Keep any notes,
+  // including the inline comment that used to belong to the sequence.
+  return text.split(/\r?\n/).flatMap((line) => {
+    if (!line.trim() || line.trimStart().startsWith("#")) return [line];
+    const idx = line.indexOf("#");
+    return idx === -1 ? [] : [line.match(/^[ \t]*/)[0] + line.slice(idx)];
+  }).join("\n");
 }
 
 function withTrailingNewline(text) {
   return text.endsWith("\n") ? text : `${text}\n`;
+}
+
+async function updateOverlay(filePath, raw, text) {
+  // Generated blocks use LF. Match the profile on both the first install
+  // and later rewrites, including a CRLF document with a header and footer.
+  const eol = raw.match(/\r?\n/)?.[0] ?? "\n";
+  const next = text.replace(/\r?\n/g, eol);
+  if (next !== raw) await fsp.writeFile(filePath, next, "utf8");
 }
 
 async function writePatch(filePath, body) {
@@ -148,6 +169,7 @@ async function writePatch(filePath, body) {
     return;
   }
   const raw = await fsp.readFile(filePath, "utf8");
+  checkOverlayForInstall(raw);
   const { header, content, footer } = splitDocument(raw);
   const rewrite = stripBridge(content);
   // A customized bridge belongs to the user. Reinstalling must not replace
@@ -160,7 +182,8 @@ async function writePatch(filePath, body) {
   const kept = keptOverlay(remainder);
   const aligned = insert.replace(/^(?=.)/gm, " ".repeat(rewrite.rootIndent));
   const next = (kept ? withTrailingNewline(kept) : "") + aligned;
-  await fsp.writeFile(filePath, (header ? withTrailingNewline(header) : "") + next + footer, "utf8");
+  const prefix = header && header !== "\uFEFF" ? withTrailingNewline(header) : header;
+  await updateOverlay(filePath, raw, prefix + next + footer);
 }
 
 async function removePatch(filePath) {
@@ -171,15 +194,12 @@ async function removePatch(filePath) {
   if (!rewrite.count) return false;
   if (/^\s*config\s*:/m.test(content)) await backupPatch(filePath);
   const kept = keptOverlay(rewrite.text);
-  if (!kept) {
-    await fsp.writeFile(
-      filePath,
-      header + "# Your patch layer for this dsh profile.\n[]\n" + footer,
-      "utf8",
-    );
+  if (isEmptyOverlay(kept)) {
+    const notes = kept.trim() ? withTrailingNewline(kept) : "# Your patch layer for this dsh profile.\n";
+    await updateOverlay(filePath, raw, header + notes + "[]\n" + footer);
     return true;
   }
-  await fsp.writeFile(filePath, header + withTrailingNewline(kept) + footer, "utf8");
+  await updateOverlay(filePath, raw, header + withTrailingNewline(kept) + footer);
   return true;
 }
 
