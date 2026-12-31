@@ -46,7 +46,9 @@ export function inspectDshInstallation({ home, env, exists = fs.existsSync, read
         if (/^\s*(?:disabled:\s*true|enabled:\s*false)/m.test(block)) continue;
         // DSH's settings writer normalizes flow sequences to [ webServer ].
         if (!/^[ \t]*inject:[ \t]*\[[ \t]*webServer[ \t]*\][ \t]*\r?$/m.test(block)) continue;
-        const name = /^\s*name:\s*['"]?([^'"\r\n]+?)['"]?\s*$/m.exec(block)?.[1];
+        const scalar = /^[ \t]*name:[ \t]*('(?:[^'\r\n]|'')*'|"[^"\r\n]*"|[^'"\r\n]+?)[ \t]*$/m.exec(block)?.[1];
+        const name = scalar?.startsWith("'") ? scalar.slice(1, -1).replaceAll("''", "'")
+          : scalar?.startsWith('"') ? scalar.slice(1, -1) : scalar;
         let entry;
         if (name === 'beauticode-dsh') entry = path.join(profile, 'node_modules', name, 'index.mjs');
         else if (name?.startsWith('file:')) entry = fileURLToPath(name);
