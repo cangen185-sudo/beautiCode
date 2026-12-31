@@ -1,0 +1,1158 @@
+{
+  "timestamp": "2026-12-31T13:05:10.906556+00:00",
+  "main": "5f0bea8cfa08a37cd3251eb5294e07bb81d8515a",
+  "pullRequests": [
+    {
+      "pr": 180,
+      "previous": "dfa1554a8fdc74a19b1d5c3507f10c4d202edc56",
+      "head": "a1331a0dcf83ad0f976f1375501ba8b0e88066a0",
+      "draft": false,
+      "decision": "CHANGES_REQUESTED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/180#pullrequestreview-6572842271"
+      ],
+      "tests": {
+        "pass": 44,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test packages/adapter-codex/test/*guardian*.test.js packages/adapter-codex/test/codex-upgrade-handoff.test.js packages/adapter-codex/test/codex-process-identity.test.js packages/beauticode-desktop/test/handoff-runtime.test.mjs",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179278/job/163994030562"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179278/job/163994031161"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179278/job/163994031117"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179278/job/163994031242"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179278/job/163994030968"
+        }
+      ]
+    },
+    {
+      "pr": 181,
+      "previous": "7c4f6e401c64b352c99d74f546c9860dba59251d",
+      "head": "edde37620f7af2a64fb72b7349b5cf7c1f90b40a",
+      "draft": false,
+      "decision": "CHANGES_REQUESTED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/181#pullrequestreview-6572840069"
+      ],
+      "tests": {
+        "pass": 65,
+        "fail": 0,
+        "skipped": 1,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": [
+        "npm.cmd run build -w @beauticode/adapter-desktop-cdp",
+        "node --test packages/adapter-desktop-cdp/test/desktop-cdp.test.js packages/adapter-desktop-cdp/test/repair-*.test.js packages/adapter-desktop-cdp/test/monitor-close.test.js"
+      ],
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967175783/job/163997727172"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967175783/job/163997790438"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967175783/job/163997776701"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967175783/job/163997726481"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "FAILURE",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967175783/job/163997724406"
+        }
+      ]
+    },
+    {
+      "pr": 184,
+      "previous": "fb0d0fbc9a1806c894d98702d2794f4d45419b3d",
+      "head": "3c1e3dd888cafb459656dce07cbf07296bef2270",
+      "draft": false,
+      "decision": "CHANGES_REQUESTED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/184#pullrequestreview-6572841344"
+      ],
+      "tests": {
+        "pass": 31,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test integrations/deepseek-harness/test/profile-scope.test.mjs integrations/deepseek-harness/test/invalid-profile-root.test.mjs integrations/deepseek-harness/test/remove-preflight.test.mjs integrations/deepseek-harness/test/cli-readonly.test.mjs integrations/deepseek-harness/test/pack.test.mjs packages/beauticode-desktop/test/dsh-installation.test.mjs",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967181073/job/163994037491"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967181073/job/163994036946"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967181073/job/163994037258"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967181073/job/163994037406"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967181073/job/163994037301"
+        }
+      ]
+    },
+    {
+      "pr": 185,
+      "previous": "2de6d7322b91fa2fd353444b1863c941a0a385a6",
+      "head": "6f24f5346acd6ab7364db64d60f0df2356db0786",
+      "draft": false,
+      "decision": "CHANGES_REQUESTED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/185#pullrequestreview-6572846965"
+      ],
+      "tests": {
+        "pass": 27,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": [
+        "npm.cmd run build -w @beauticode/core",
+        "node --test packages/core/test/control-center-relink.test.js packages/core/test/control-center-target-validation.test.js packages/core/test/control-center-review.test.js packages/beauticode-desktop/test/control-center-inapp.test.mjs"
+      ],
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177614/job/163994025855"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177614/job/163994025331"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177614/job/163994025695"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177614/job/163994025777"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177614/job/163994025700"
+        }
+      ]
+    },
+    {
+      "pr": 190,
+      "previous": "0b796e1dce30aa91e22f5b616a9326b01d664bb1",
+      "head": "0b796e1dce30aa91e22f5b616a9326b01d664bb1",
+      "draft": false,
+      "decision": "APPROVED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/190#pullrequestreview-6518580796"
+      ],
+      "tests": {
+        "pass": 2,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test packages/adapter-codex/test/codex-run-preservation.test.js",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/51976842026/job/160704050902"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/51976842026/job/160704050935"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/51976842026/job/160704050913"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/51976842026/job/160704050607"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/51976842026/job/160704050886"
+        }
+      ]
+    },
+    {
+      "pr": 191,
+      "previous": "c7bb5da4e170718ce891a2f4df28f70950a4ca9d",
+      "head": "c7bb5da4e170718ce891a2f4df28f70950a4ca9d",
+      "draft": false,
+      "decision": "APPROVED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/191#pullrequestreview-6518580714"
+      ],
+      "tests": {
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test packages/adapter-codex/test/watch-owner.test.js",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/51977324053/job/160705577801"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/51977324053/job/160705578193"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/51977324053/job/160705578292"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/51977324053/job/160705578310"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/51977324053/job/160705578317"
+        }
+      ]
+    },
+    {
+      "pr": 192,
+      "previous": "cc373b0dd45297f1e91facfc2cf6b30bfcc99cef",
+      "head": "be899e0b3eb2b7a791cda2966a224b9912b52955",
+      "draft": true,
+      "decision": "CHANGES_REQUESTED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/192#pullrequestreview-6572847806"
+      ],
+      "tests": {
+        "pass": 25,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": [
+        "npm.cmd run build -w @beauticode/adapter-workbuddy",
+        "node --test packages/adapter-workbuddy/test/configured-port.test.js packages/adapter-workbuddy/test/discovery.test.js packages/beauticode-desktop/test/cursor-launch.test.mjs packages/adapter-cursor/test/contract.test.js"
+      ],
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177824/job/163998253754"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177824/job/163998252588"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177824/job/163998309022"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177824/job/163998251352"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177824/job/163998253152"
+        }
+      ]
+    },
+    {
+      "pr": 193,
+      "previous": "8ec70f8398de758f95cf2cdeb2dbe886e54e15a6",
+      "head": "fcb7cba28362c10511d1acaee830ef82ee621edb",
+      "draft": true,
+      "decision": "CHANGES_REQUESTED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/193#pullrequestreview-6572844194"
+      ],
+      "tests": {
+        "pass": 29,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test packages/adapter-codex/test/guardian-*.test.js packages/beauticode-desktop/test/windows-desktop-startup.test.mjs packages/beauticode-desktop/test/desktop-guardian.test.mjs",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177179/job/163994024355"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177179/job/163994024175"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177179/job/163994024669"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177179/job/163994023766"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177179/job/163994024205"
+        }
+      ]
+    },
+    {
+      "pr": 194,
+      "previous": "049a8fcdb470adb4746f0417e9948c7348dfc659",
+      "head": "803ec50982ea96142d177c3586fa74484e340b5d",
+      "draft": true,
+      "decision": "CHANGES_REQUESTED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/194#pullrequestreview-6572848646"
+      ],
+      "tests": {
+        "pass": 46,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test integrations/deepseek-harness/test/profile-scope.test.mjs integrations/deepseek-harness/test/invalid-profile-root.test.mjs integrations/deepseek-harness/test/remove-preflight.test.mjs integrations/deepseek-harness/test/cli-readonly.test.mjs integrations/deepseek-harness/test/pack.test.mjs packages/beauticode-desktop/test/dsh-installation.test.mjs integrations/deepseek-harness/test/profile-preflight.test.mjs packages/beauticode-desktop/test/dsh-installed-cli.test.mjs packages/beauticode-desktop/test/dsh-overlay.test.mjs",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52968379692/job/163998021624"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52968379692/job/163998021273"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52968379692/job/163998021544"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52968379692/job/163998021612"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52968379692/job/163998021530"
+        }
+      ]
+    },
+    {
+      "pr": 195,
+      "previous": "03821c238646a1656130b25f78d239a99c904d6e",
+      "head": "fa1c30806b1f96b2dc7277922e623d0fa7a9cba6",
+      "draft": true,
+      "decision": null,
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/195#pullrequestreview-6572876718"
+      ],
+      "tests": {
+        "pass": 30,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": [
+        "npm.cmd run build -w @beauticode/adapter-dsh",
+        "node --test packages/adapter-dsh/test/*.test.js"
+      ],
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179909/job/163994032795"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179909/job/163994033123"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179909/job/163994033067"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179909/job/163994033090"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179909/job/163994033234"
+        }
+      ]
+    },
+    {
+      "pr": 196,
+      "previous": "3db193b1977b370a84ff79b23b62d7944aca0a11",
+      "head": "a05da82bd068e825be2b888833966f983e9922e0",
+      "draft": true,
+      "decision": null,
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/196#pullrequestreview-6572877493"
+      ],
+      "tests": {
+        "pass": 24,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test packages/adapter-workbuddy/test/startup-*.test.js packages/adapter-workbuddy/test/health*.test.js packages/adapter-workbuddy/test/setup-scripts.test.js packages/adapter-workbuddy/test/persist-state.test.js packages/core/test/gallery-transaction.test.js packages/beauticode-desktop/test/pack.test.mjs packages/core/test/persist-repair.test.js",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52968377333/job/163998013905"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52968377333/job/163998014068"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52968377333/job/163998014115"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52968377333/job/163998014076"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52968377333/job/163998014059"
+        }
+      ]
+    },
+    {
+      "pr": 197,
+      "previous": "202d73239d4ceac0e39b2dab42ff59d1c91cc5f6",
+      "head": "935a3fb267e1d959d32384b79dbd8f9a36d66b90",
+      "draft": true,
+      "decision": null,
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/197#pullrequestreview-6572879035"
+      ],
+      "tests": {
+        "pass": 14,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": [
+        "npm.cmd run build -w @beauticode/adapter-desktop-cdp",
+        "node --test packages/adapter-desktop-cdp/test/doubao-greeting.browser.test.js packages/adapter-desktop-cdp/test/smart-energy.browser.test.js"
+      ],
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177668/job/163994025720"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177668/job/163994025470"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177668/job/163994025590"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177668/job/163994025098"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177668/job/163994025635"
+        }
+      ]
+    },
+    {
+      "pr": 199,
+      "previous": "a08ffe361f53da5b4b0f0b7a7af28cbf88b0b468",
+      "head": "a08ffe361f53da5b4b0f0b7a7af28cbf88b0b468",
+      "draft": false,
+      "decision": "APPROVED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/199#pullrequestreview-6572868445"
+      ],
+      "tests": {
+        "pass": 21,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test packages/adapter-codex/test/monitor-generation.test.js packages/adapter-codex/test/adapter-startup.test.js",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52476897510/job/162341719000"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52476897510/job/162341719527"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52476897510/job/162341719652"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52476897510/job/162341719617"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52476897510/job/162341719532"
+        }
+      ]
+    },
+    {
+      "pr": 200,
+      "previous": "0f134295df8dc41ad053cbbd524b0bca9827f57a",
+      "head": "0f134295df8dc41ad053cbbd524b0bca9827f57a",
+      "draft": false,
+      "decision": "APPROVED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/200#pullrequestreview-6572869051"
+      ],
+      "tests": {
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test packages/adapter-codex/test/helper-recovery.test.js packages/beauticode-desktop/test/codex-guardian-entry.test.mjs",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52476922895/job/162341801501"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52476922895/job/162341801962"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52476922895/job/162341801931"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52476922895/job/162341801925"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52476922895/job/162341801820"
+        }
+      ]
+    },
+    {
+      "pr": 201,
+      "previous": "fee422a5cdfccc1f3419ee281c686cb1ad47dd4e",
+      "head": "83b9623be921111ce59a7533ede857fd413cb1a9",
+      "draft": true,
+      "decision": null,
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/201#pullrequestreview-6572881332"
+      ],
+      "tests": {
+        "pass": 56,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test packages/adapter-codex/test/guardian*.test.js packages/adapter-codex/test/windows-*.test.js packages/adapter-codex/test/codex-upgrade-handoff.test.js",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179891/job/163994033275"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179891/job/163994033774"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179891/job/163994033732"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179891/job/163994033731"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179891/job/163994033730"
+        }
+      ]
+    },
+    {
+      "pr": 202,
+      "previous": "f33d21d3db7f07fc3e4bd7333455ba7e07375c8d",
+      "head": "205064617c24b53501a0315f107bb870ff2ae656",
+      "draft": true,
+      "decision": "CHANGES_REQUESTED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/202#pullrequestreview-6572849564"
+      ],
+      "tests": {
+        "pass": 25,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": [
+        "npm.cmd run build -w @beauticode/adapter-codex",
+        "node --test packages/adapter-codex/test/package-launch.test.js packages/adapter-codex/test/adapter-startup.test.js"
+      ],
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967176264/job/163997739484"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967176264/job/163997738371"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967176264/job/163997790674"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967176264/job/163997737026"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967176264/job/163997738727"
+        }
+      ]
+    },
+    {
+      "pr": 203,
+      "previous": "f68203c183a9458ff4cfb14cda052bb7dd061022",
+      "head": "f68203c183a9458ff4cfb14cda052bb7dd061022",
+      "draft": false,
+      "decision": "APPROVED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/203#pullrequestreview-6572869756"
+      ],
+      "tests": {
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test packages/adapter-dsh/test/fast-restart.test.js",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477028206/job/162342151761"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477028206/job/162342152129"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477028206/job/162342152231"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477028206/job/162342152027"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477028206/job/162342152104"
+        }
+      ]
+    },
+    {
+      "pr": 204,
+      "previous": "b288455364d698fea7006fad539610e19296171b",
+      "head": "3edfcf2c5e4198a71fa50bd20bfd970b61d0abb4",
+      "draft": true,
+      "decision": "CHANGES_REQUESTED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/204#pullrequestreview-6572850478"
+      ],
+      "tests": {
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test integrations/deepseek-harness/test/quoted-home.test.mjs",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179921/job/163994033077"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179921/job/163994033362"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179921/job/163994033331"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179921/job/163994033683"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179921/job/163994033447"
+        }
+      ]
+    },
+    {
+      "pr": 205,
+      "previous": "bec1413ffb0e54cab414a8929ffce6af3f6fee1b",
+      "head": "bec1413ffb0e54cab414a8929ffce6af3f6fee1b",
+      "draft": false,
+      "decision": "APPROVED",
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/205#pullrequestreview-6572870399"
+      ],
+      "tests": {
+        "pass": 1,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test integrations/deepseek-harness/test/plugin-readability-pack.test.mjs",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477092100/job/162342371281"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477092100/job/162342371887"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477092100/job/162342371741"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477092100/job/162342371604"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477092100/job/162342371723"
+        }
+      ]
+    },
+    {
+      "pr": 206,
+      "previous": "e6acfed323b613674e4fbb09cf652a5e5554cd29",
+      "head": "e6acfed323b613674e4fbb09cf652a5e5554cd29",
+      "draft": true,
+      "decision": null,
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/206#pullrequestreview-6572878127"
+      ],
+      "tests": {
+        "pass": 4,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test packages/beauticode-desktop/test/workbuddy-shortcut.test.mjs",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477119846/job/162342464379"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477119846/job/162342464854"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477119846/job/162342464806"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477119846/job/162342464877"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52477119846/job/162342464770"
+        }
+      ]
+    },
+    {
+      "pr": 207,
+      "previous": "854576d6494ce6efbf217c2d46b3bdce3dfaa2e9",
+      "head": "d4e9edfc1e416e92866bec3e54aeefcc1717b641",
+      "draft": true,
+      "decision": null,
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/207#pullrequestreview-6572879627"
+      ],
+      "tests": {
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": [
+        "npm.cmd run build -w @beauticode/adapter-desktop-cdp",
+        "node --test packages/adapter-desktop-cdp/test/doubao-sidebar.browser.test.js packages/beauticode-desktop/test/desktop-anchor-runtime.test.mjs"
+      ],
+      "checks": [
+        {
+          "name": "browser",
+          "result": "IN_PROGRESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179553/job/164000918100"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179553/job/164000919814"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179553/job/164000921065"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179553/job/164000982993"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967179553/job/164000918750"
+        }
+      ]
+    },
+    {
+      "pr": 208,
+      "previous": "49b2091f7b850cb77e23f967eab1fb88c8847388",
+      "head": "18fdc01a8b55b393a71b187c5d3233547ff5e6d5",
+      "draft": true,
+      "decision": null,
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/208#pullrequestreview-6572880749"
+      ],
+      "tests": {
+        "pass": 3,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test packages/beauticode-desktop/test/first-run-help.test.mjs",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967180410/job/163999394663"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967180410/job/163999395417"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967180410/job/163999393595"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967180410/job/163999439892"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967180410/job/163999395783"
+        }
+      ]
+    },
+    {
+      "pr": 209,
+      "previous": "fc0ca18613a064190a225f673ccecd7231fb60ce",
+      "head": "a2116363c45ffdc8c9de2cbb47a77619c8d88c07",
+      "draft": true,
+      "decision": null,
+      "review": [
+        "https://github.com/starsstreaming/beautiCode/pull/209#pullrequestreview-6572880181"
+      ],
+      "tests": {
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": "node --test packages/beauticode-desktop/test/entry-dependencies.test.mjs packages/beauticode-desktop/test/pack.test.mjs",
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177318/job/163994024219"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177318/job/163994024617"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177318/job/163994024981"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177318/job/163994024655"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52967177318/job/163994024740"
+        }
+      ]
+    },
+    {
+      "pr": 210,
+      "previous": null,
+      "head": "67a4a9fe67921959f41c6132753d27fbf84a8302",
+      "draft": true,
+      "decision": null,
+      "review": [],
+      "tests": {
+        "pass": 48,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": [
+        "npm.cmd ci --ignore-scripts --no-fund --no-audit --registry=https://registry.npmjs.org",
+        "npm.cmd audit --audit-level=high --registry=https://registry.npmjs.org",
+        "npm.cmd run build",
+        "node --test packages/adapter-codex/test/adapter-session.test.js packages/adapter-codex/test/adapter.test.js packages/adapter-codex/test/adapter-startup.test.js"
+      ],
+      "checks": [
+        {
+          "name": "browser",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52966967293/job/163997761247"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52966967293/job/163997754266"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52966967293/job/163997712923"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52966967293/job/163997713257"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "FAILURE",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52966967293/job/163997711235"
+        }
+      ]
+    },
+    {
+      "pr": 212,
+      "previous": null,
+      "head": "13642662656c25034bea1aec294b1664ee5e4585",
+      "draft": true,
+      "decision": null,
+      "review": [],
+      "tests": {
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0,
+        "cancelled": 0,
+        "suites": 1
+      },
+      "commands": [
+        "npm.cmd ci --prefer-offline --ignore-scripts --no-audit --no-fund",
+        "npm.cmd run build -w @beauticode/core",
+        "npm.cmd run build -w @beauticode/adapter-codex",
+        "node --test packages/adapter-codex/test/headless-page.test.js packages/adapter-codex/test/codex-health.test.js"
+      ],
+      "checks": [
+        {
+          "name": "browser",
+          "result": "IN_PROGRESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52969268117/job/164000931559"
+        },
+        {
+          "name": "validate (windows-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52969268117/job/164000931522"
+        },
+        {
+          "name": "validate (windows-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52969268117/job/164000931359"
+        },
+        {
+          "name": "validate (ubuntu-latest, 22)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52969268117/job/164000930913"
+        },
+        {
+          "name": "validate (ubuntu-latest, 24)",
+          "result": "SUCCESS",
+          "url": "https://github.com/starsstreaming/beautiCode/actions/runs/52969268117/job/164000931387"
+        }
+      ]
+    }
+  ]
+}
