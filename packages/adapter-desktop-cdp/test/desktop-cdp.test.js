@@ -9,6 +9,7 @@ import {
   buildDesktopBackgroundInjection,
   buildDesktopLaunchCommand,
   classifyDesktopStartupProcess,
+  createStartupRepairPipeline,
   isDesktopMainProcess,
   parseRemoteDebuggingFlags,
   probeDesktopCdp,
@@ -18,6 +19,7 @@ import {
   startDesktopStartupRepairMonitor,
   waitForDesktopCdp,
 } from '../dist/index.js';
+import { extractDesktopProfileIdentity } from '../dist/startup-repair.js';
 
 test('CDP streaming cap cancels a response without Content-Length before buffering all bytes', async (t) => {
   const chunkBytes = 64 * 1024;
@@ -124,7 +126,41 @@ test('startup repair deduplicates a PID and creation-time pair', async () => {
   assert.equal(calls, 1);
 });
 
-test('a blind process created by a controlled relaunch is not restarted again', async () => {
+test('A02 repair refuses lossy profiles, failed enumeration and launch at the exact deadline', async () => {
+  const profile = (pid, dir) => ({
+    ...processRow(99_500), pid, commandLine: rowCmd() + ' --user-data-dir=' + dir,
+  });
+  const good = profile(10, 'D:\\Teams\\Alices');
+  const unreadable = profile(10, 'D:\\\uFFFD');
+  for (const [first, replacement, delay, expected] of [
+    [unreadable, { ...unreadable, pid: 11 }, 0, []],
+    [good, profile(11, "D:\\Team's\\Alice's"), 0, [10]],
+    [good, { ...unreadable, pid: 11 }, 0, [10]],
+    [good, new Error('CIM unavailable'), 0, [10]],
+    [good, null, 9900, [10]],
+    [good, null, 9899, [10, 'launch']],
+  ]) {
+    const calls = [];
+    let clock = 100_000;
+    let count = 0;
+    const result = await repairDesktopProcess({ ...spec, restartDelayMs: 1200 }, first, undefined, {
+      listProcesses: async () => {
+        if (++count === 1) return [first];
+        if (replacement instanceof Error) throw replacement;
+        return count === 2 && replacement ? [replacement] : [];
+      },
+      terminate: async (row) => { calls.push(row.pid); return true; },
+      forceTerminate: async (row) => { calls.push(-row.pid); return true; },
+      launch: async () => { calls.push('launch'); },
+      waitForCdp: async () => null, exists: () => true, pickPort: async () => 9346,
+      now: () => clock, sleep: async (ms) => { clock += ms + (ms === 1200 ? delay : 0); },
+    });
+    assert.deepEqual(calls, expected);
+    assert.equal(result, expected.includes('launch') ? 'launched' : 'failed');
+  }
+});
+
+test('a blind process created by a controlled relaunch is not restarted again across transient empty snapshots', async () => {
   let now = 1_000;
   let calls = 0;
   const controller = new DesktopStartupRepairController(
@@ -136,9 +172,17 @@ test('a blind process created by a controlled relaunch is not restarted again', 
   controller.observeSnapshot([replacement]);
   assert.equal(await controller.observe(replacement), 'repair-suppressed');
   assert.equal(calls, 1);
+  // Transient empty snapshot must NOT reset budget.
   controller.observeSnapshot([]);
   now += 100;
-  assert.equal(await controller.observe(withPid(processRow(now), 44)), 'repaired');
+  assert.equal(await controller.observe(withPid(processRow(now), 44)), 'repair-suppressed');
+  assert.equal(calls, 1);
+  // Sustained user close (>= 2 empty snapshots across >= 2000ms) DOES allow next user launch.
+  controller.observeSnapshot([]);
+  now += 2_100;
+  controller.observeSnapshot([]);
+  now += 100;
+  assert.equal(await controller.observe(withPid(processRow(now), 45)), 'repaired');
   assert.equal(calls, 2);
 });
 
@@ -559,6 +603,25 @@ test('closing the monitor while enumeration is pending starts no new restart tra
   });
   assert.deepEqual(actions, []);
   assert.equal(result, 'deferred');
+});
+
+test('shutdown drops a queued snapshot before dispatching the next repair', async () => {
+  const abort = new AbortController();
+  const calls = [];
+  let release, entered;
+  const started = new Promise(resolve => { entered = resolve; });
+  const wait = new Promise(resolve => { release = resolve; });
+  const pipeline = createStartupRepairPipeline(spec, undefined, {
+    signal: abort.signal, now: () => 10_005,
+    repair: async (row) => { calls.push(row.pid); entered(); await wait; return 'verified'; },
+  });
+  const active = pipeline([processRow(10_000)]);
+  await started;
+  const queued = pipeline([withPid(processRow(10_005), 43)]);
+  abort.abort();
+  release();
+  await Promise.all([active, queued]);
+  assert.deepEqual(calls, [42]);
 });
 
 test('shutdown after the first termination still restores the original client', async () => {
