@@ -56,7 +56,7 @@ test('legacy gallery POST handlers dispatch exactly once through the shared inst
   const {EventEmitter} = await import('node:events');
   const id='skin-12345678';
   for(const kind of ['wb','desktop']){
-    const wb=kind==='wb', name=wb?'wb-cdp-runner.mjs':'desktop-cdp-runner.mjs';
+    const wb=kind==='wb', name=wb?'wb-gallery.mjs':'desktop-cdp-runner.mjs';
     const src=await fsp.readFile(new URL('../../../scripts/'+name,import.meta.url),'utf8');
     const start=src.indexOf(wb?"if (u.pathname === '/apply') {":"if (url.pathname === '/apply' && request.method === 'POST') {");
     const end=src.indexOf(wb?"    deny(res, 404, 'not found');":"    response.writeHead(404).end();",start);

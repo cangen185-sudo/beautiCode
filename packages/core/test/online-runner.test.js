@@ -170,12 +170,12 @@ test("B04 v5n realistic callbacks: extracted desktop-cdp-runner (with real defau
   }
 
   // Part B: WorkBuddy realistic runner callback (normal, ack-lost, live-cancel-before-commit, committed-then-disconnect)
-  const wbSrc = await fsp.readFile(path.join(repoRoot, "scripts", "wb-cdp-runner.mjs"), "utf8");
+  const wbSrc = await fsp.readFile(path.join(repoRoot, "scripts", "wb-gallery.mjs"), "utf8");
   const wbCode = extractSlice(wbSrc, "function installOnlineSkinWorkBuddy(", "function mediaIdentity(");
   const makeWbInstaller = new Function(
     "fs", "path", "core", "DATA_DIR", "STATE_FILE", "galleryConn", "galleryApplyFn",
     "skinRegistry", "enqueueGalleryApply", "evaluate", "readPersistState", "log",
-    "let pendingNameDiagnostic = null;\n" + wbCode + "\nreturn installOnlineSkinWorkBuddy;",
+    "const diagnostics = { pending: null };\n" + wbCode + "\nreturn installOnlineSkinWorkBuddy;",
   );
   for (const mode of ["normal", "ack-lost", "stale-selection", "live-cancel"]) {
     const wbDataDir = path.join(dir, "wb-" + mode);
